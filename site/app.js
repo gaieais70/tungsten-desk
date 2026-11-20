@@ -1638,8 +1638,52 @@ function renderWarMenu(chart, wars, hist) {
 function renderMethodology() {
   const D = MODELS;
   const L = D.latest || {};
-  const rowVal = L.row_composite ? L.row_composite.value : 1717.37;
-  const rowBand = L.row_composite_band || [1472.03, 2003.61];
+  const EM = D.equity_model || {};
+  const FM = D.factor_model || {};
+  const IM = D.incentive_model || {};
+  const VM = D.vecm_model || {};
+  const DM = D.downstream_model || {};
+
+  const rowVal = L.row_composite ? L.row_composite.value : 1741.64;
+  const rowBand = L.row_composite_band || [1513.65, 2003.96];
+  const rotVal = L.reported_rotterdam ? L.reported_rotterdam.value : 2650.0;
+  const rotDate = L.reported_rotterdam ? L.reported_rotterdam.date : '2026-11-19';
+  const cnDomVal = L.shanghai_domestic_usd_mtu ? L.shanghai_domestic_usd_mtu.value : 940.55;
+  const cnParVal = L.rotterdam_fair_from_shanghai ? L.rotterdam_fair_from_shanghai.value : 1118.89;
+  const wedgeVal = L.fragmentation_premium_pct ? L.fragmentation_premium_pct.value : 136.84;
+  const euFewNb = L.eu_ferrotungsten_netback_usd_mtu ? L.eu_ferrotungsten_netback_usd_mtu.value : 1173.58;
+  const cnConcVal = L.cn_concentrate_usd_mtu ? L.cn_concentrate_usd_mtu.value : 853.73;
+  const cnPwdNb = L.cn_powder_netback_usd_mtu ? L.cn_powder_netback_usd_mtu.value : 942.71;
+  const cnFewNb = L.cn_ferrotungsten_netback_usd_mtu ? L.cn_ferrotungsten_netback_usd_mtu.value : 830.18;
+  const eqVal = L.equity_implied ? L.equity_implied.value : 1381.15;
+  const facVal = L.factor_implied ? L.factor_implied.value : 1532.7;
+  const kalVal = L.kalman ? L.kalman.value : 1542.93;
+  const kalBand = L.kalman_band || [1300, 1830];
+  const westVal = L.western_executable_nowcast ? L.western_executable_nowcast.value : 2053.06;
+  const floorVal = IM.latest_aisc_floor_usd_mtu || (L.marginal_cost_floor_mtu && L.marginal_cost_floor_mtu.value) || 581.87;
+  const incVal = IM.incentive_clearing_usd_mtu || (L.m7_incentive_price_mtu && L.m7_incentive_price_mtu.value) || 1540.8;
+  const vecmVal = VM.nowcast_usd_mtu || (L.m8_vecm_nowcast_mtu && L.m8_vecm_nowcast_mtu.value) || 1285.48;
+  const vecmImp = VM.impulse_lead_pct != null ? VM.impulse_lead_pct : -16.69;
+  const downVal = DM.downstream_parity_usd_mtu || (L.m9_downstream_parity_mtu && L.m9_downstream_parity_mtu.value) || 1277.35;
+  const geoVal = L.row_geometric_mean_usd_mtu ? L.row_geometric_mean_usd_mtu.value : rowVal;
+  const bgVal = L.row_bates_granger_usd_mtu ? L.row_bates_granger_usd_mtu.value : 2174.18;
+  const trimVal = L.row_trimmed_mean_usd_mtu ? L.row_trimmed_mean_usd_mtu.value : 1608.08;
+
+  if ($('#methRowSummary')) {
+    $('#methRowSummary').textContent = `Final Rest-of-World (ROW) Assumed Tungsten Price ($${fmt(rowVal, 0)}/mtu | $${fmt(rowVal * MTU_PER_T, 0)}/t APT)`;
+  }
+
+  if ($('#wedgeNote')) {
+    $('#wedgeNote').innerHTML = `<b>Mechanism:</b> In March 2026, Chinese domestic APT spiked to $227,450/t ($2,570/mtu), which catapulted Rotterdam to $3,000/mtu ($265,500/t). With domestic Chinese prices now at $${fmt(cnDomVal * MTU_PER_T, 0)}/t ($${fmt(cnDomVal, 0)}/mtu ex-works / $${fmt(cnParVal, 0)}/mtu landed parity) while Chinese APT exports remain sharply restricted, Western consumers stay physically constrained, keeping the export fragmentation premium elevated at <b>+${fmt(wedgeVal, 1)}%</b>.`;
+  }
+
+  if ($('#forwardCurveNote') && Array.isArray(D.forward_curve) && D.forward_curve.length) {
+    const tenorStr = D.forward_curve
+      .filter(t => ['Spot', '1M', '2M', '3M', '6M', '9M', '12M', '24M'].includes(t.tenor))
+      .map(t => `<b>${t.tenor}</b> (${t.date})`)
+      .join(', ');
+    $('#forwardCurveNote').innerHTML = `Term structure calibrated across tenors: ${tenorStr}. Shaded region represents the 80% econometric confidence interval.`;
+  }
 
   const models = [
     {
@@ -1647,7 +1691,7 @@ function renderMethodology() {
       color: C.row,
       title: 'Final Rest-of-World (ROW) Assumed Tungsten Price — 10-Lens Weighted Composite',
       wide: true,
-      body: `Solves the fundamental valuation dilemma in post-2025 bifurcated tungsten markets: Rotterdam Spot ($2,700/mtu) overstates sustainable clearing value due to acute vessel-shortage illiquidity, while Chinese Domestic/Landed Parity ($812/$969/mtu) is inaccessible to DFARS-compliant and export-license-restricted Western buyers. M6 synthesizes all 10 system price signals into a single Rest-of-World assumed benchmark of $${fmt(rowVal, 1)}/mtu ($${fmt(rowVal * MTU_PER_T, 0)}/t APT, 90% band $${fmt(rowBand[0], 0)}–$${fmt(rowBand[1], 0)}/mtu): 16% Observed Rotterdam Spot (M0), 14% Western Executable Clearing Nowcast (M4_WEST), 13% Kalman Global Fair Value (M4), 11% VECM 21d Lead-Lag Impulse Nowcast (M8), 10% Value-Chain Factor Model (M3), 10% Pure-Play Equity-Implied Valuation (M2), 8% Downstream Value-in-Use Netback Parity (M9), 6% Greenfield Supply-Security Incentive (M7), 6% M5 Structural Stock-to-Use Equilibrium, and 6% China Landed Export Parity (M1). Cross-checked against 4 alternative aggregation estimators: Arithmetic ($1,717/mtu), Log-Geometric ($1,715/mtu), Bates-Granger Precision ($2,191/mtu), and Trimmed Mean ($1,589/mtu).`,
+      body: `Solves the fundamental valuation dilemma in post-2025 bifurcated tungsten markets: Rotterdam Spot ($${fmt(rotVal, 0)}/mtu) overstates sustainable clearing value due to acute vessel-shortage illiquidity, while Chinese Domestic/Landed Parity ($${fmt(cnDomVal, 0)}/$${fmt(cnParVal, 0)}/mtu) is inaccessible to DFARS-compliant and export-license-restricted Western buyers. M6 synthesizes all 10 system price signals into a single Rest-of-World assumed benchmark of $${fmt(rowVal, 1)}/mtu ($${fmt(rowVal * MTU_PER_T, 0)}/t APT, 90% band $${fmt(rowBand[0], 0)}–$${fmt(rowBand[1], 0)}/mtu): 16% Observed Rotterdam Spot (M0), 14% Western Executable Clearing Nowcast (M4_WEST), 13% Kalman Global Fair Value (M4), 11% VECM 21d Lead-Lag Impulse Nowcast (M8), 10% Value-Chain Factor Model (M3), 10% Pure-Play Equity-Implied Valuation (M2), 8% Downstream Value-in-Use Netback Parity (M9), 6% Greenfield Supply-Security Incentive (M7), 6% M5 Structural Stock-to-Use Equilibrium, and 6% China Landed Export Parity (M1). Cross-checked against 4 alternative aggregation estimators: Arithmetic ($${fmt(rowVal, 0)}/mtu), Log-Geometric ($${fmt(geoVal, 0)}/mtu), Bates-Granger Precision ($${fmt(bgVal, 0)}/mtu), and Trimmed Mean ($${fmt(trimVal, 0)}/mtu).`,
       formula: 'P_ROW(t) = 0.16·M0 + 0.14·M4_West + 0.13·M4_Glob + 0.11·M8_VECM + 0.10·M3_Fac + 0.10·M2_Eq + 0.08·M9_Down + 0.06·M7_Inc + 0.06·M5_Bal + 0.06·M1_Exp',
       meta: `Headline ROW Price: $${fmt(rowVal, 1)}/mtu ($${fmt(rowVal * MTU_PER_T, 0)}/t APT) · 90% Band: $${fmt(rowBand[0], 0)}–$${fmt(rowBand[1], 0)}/mtu · 12M Forward: $${fmt(L.forward_12m_row_composite && L.forward_12m_row_composite.value, 1)}/mtu`,
       refs: ['Bates & Granger (1969) Combination of Forecasts', 'Timmermann (2006) Forecast Combinations', 'Hamilton (1994) State-Space Filtering']
@@ -1656,45 +1700,45 @@ function renderMethodology() {
       id: 'M0',
       color: C.observed,
       title: 'Observed Physical Benchmark Suite (6 Verified Streams & Netbacks)',
-      body: 'Synthesizes 1,769 verified physical observations from Fastmarkets, ISBP/Dornhofer, CTIA (China Tungsten Industry Association), SMM, and Jiangxi smelters. Tracks European APT CIF Rotterdam, European Ferrotungsten 75%, China Domestic APT, China 65% Concentrate, China Powder ≥99.7%, and China 70% Ferrotungsten. Evaluates full stoichiometric and metallurgical netback series (EU FeW Netback $1,118.57/mtu, CN Powder Netback $842.85/mtu, CN FeW Netback $788.19/mtu). Verified anchors include $330 open-2025 baseline, $3,050 July 17 2026, Fastmarkets $3,139.50 record print on July 24 2026, and $2,700 October 2026 stabilization.',
+      body: `Synthesizes verified physical observations from Fastmarkets, ISBP/Dornhofer, CTIA (China Tungsten Industry Association), SMM, and Jiangxi smelters. Tracks European APT CIF Rotterdam ($${fmt(rotVal, 0)}/mtu as of ${rotDate}), European Ferrotungsten 75%, China Domestic APT, China 65% Concentrate, China Powder ≥99.7%, and China 70% Ferrotungsten. Evaluates full stoichiometric and metallurgical netback series (EU FeW Netback $${fmt(euFewNb, 2)}/mtu, CN Powder Netback $${fmt(cnPwdNb, 2)}/mtu, CN FeW Netback $${fmt(cnFewNb, 2)}/mtu). Verified anchors include $330 open-2025 baseline, $3,050 July 17 2026, Fastmarkets $3,139.50 record print on July 24 2026, and $${fmt(rotVal, 0)} latest (${rotDate}).`,
       formula: 'P_reported(t) = { Fastmarkets CIF Rotterdam ⊕ ISBP Dornhofer ⊕ CTIA Daily Spot Quotes }',
-      meta: 'Tier-1 Anchors · 1,769 verified points across 6 streams · 1 t APT (88.5% WO₃) = 88.5 mtu WO₃',
+      meta: `Tier-1 Anchors · 6 physical streams through ${rotDate} · 1 t APT (88.5% WO₃) = 88.5 mtu WO₃`,
       refs: ['Fastmarkets "Markets Fragmenting" (2025)', 'USGS Mineral Commodity Summaries (2026)']
     },
     {
       id: 'M1',
       color: C.china,
       title: 'Physical Smelting & Hybrid Landed Export Parity Model',
-      body: 'Calculates ex-works concentrate conversion into domestic APT via stoichiometric + practical plant recovery formula $P_{smelt} = 1.445 \\cdot P_{conc65} + \\text{RMB } 24,000/\\text{t}$ conversion cost. Landed export parity incorporates hybrid ad-valorem export tax compliance (1.1710) plus fixed container shipping & insurance ($17.514/mtu = $1,550/t): $P_{export} = 1.1710 \\cdot P_{CN\\_APT} + \\$17.514/mtu = \\$968.59/mtu$. The export fragmentation wedge measures the direct quote premium: $\\text{Wedge} = (P_{obs} / P_{export} - 1) \\cdot 100\\% = +178.8\\%$.',
-      formula: 'P_smelt = 1.445·P_conc + RMB 24,000/t ;  P_export = 1.171·P_CN_APT + $17.51/mtu ;  Wedge = +178.8%',
-      meta: 'Domestic ex-works $71,880/t ($812/mtu) → Rotterdam landed parity $969/mtu · Smelting Level R² = 0.9953',
+      body: `Calculates ex-works concentrate conversion into domestic APT via stoichiometric + practical plant recovery formula P_smelt = 1.445 · P_conc65 + RMB 24,000/t conversion cost. Landed export parity incorporates hybrid ad-valorem export tax compliance (1.1710) plus fixed container shipping & insurance ($17.514/mtu = $1,550/t): P_export = 1.1710 · P_CN_APT + $17.514/mtu = $${fmt(cnParVal, 2)}/mtu. The export fragmentation wedge measures the direct quote premium: Wedge = (P_obs / P_export − 1) · 100% = +${fmt(wedgeVal, 1)}%.`,
+      formula: `P_smelt = 1.445·P_conc + RMB 24,000/t ;  P_export = 1.171·P_CN_APT + $17.51/mtu ;  Wedge = +${fmt(wedgeVal, 1)}%`,
+      meta: `Domestic ex-works $${fmt(cnDomVal * MTU_PER_T, 0)}/t ($${fmt(cnDomVal, 0)}/mtu) → Rotterdam landed parity $${fmt(cnParVal, 0)}/mtu`,
       refs: ['CTIA Smelting Cost Benchmarks', 'Engle & Granger (1987) Cointegration']
     },
     {
       id: 'M2',
       color: C.equity,
       title: 'Pure-Play Tungsten Equity Valuation & Lead Model (12 Constituents)',
-      body: 'Synthesizes all 12 verified pure-play tungsten producers, developers, and tooling majors weighted in USD across 3 sub-baskets (Western Producers/Developers 53% inc. G6M Dolphin Mine, Chinese Integrated Majors 38%, Downstream Hardmetal Tooling 9%). Applies country-specific FX proxy betas (AUD, GBP, CAD, SEK) and centered Ridge regression with Duan (1983) non-parametric smearing correction (factor 1.0324). Empirically leads European APT spot by 21 trading days (4 weeks) with $r = +0.6015$, nowcasting $1,517/mtu.',
-      formula: 'ln(P_APT) = β₀ + β_west·ln(I_west) + β_cn·ln(I_cn) + β_tool·ln(I_tool) ;  Smearing = 1.0324 ;  Lead(21d) = +0.602',
-      meta: '12 pure-play constituents (USD-normalized) · 21-day forward lead r = +0.602 · Level R² = 0.9182',
+      body: `Synthesizes all 12 verified pure-play tungsten producers, developers, and tooling majors weighted in USD across 3 sub-baskets (Western Producers/Developers 53% inc. G6M Dolphin Mine, Chinese Integrated Majors 38%, Downstream Hardmetal Tooling 9%). Applies country-specific FX proxy betas (AUD, GBP, CAD, SEK) and centered Ridge regression with Duan (1983) non-parametric smearing correction (factor ${fmt(EM.duan_smearing_factor, 4)}). Empirically leads European APT spot by 21 trading days (4 weeks) with r = +${fmt(EM.lead_21d_corr_eu_apt, 4)}, nowcasting $${fmt(eqVal, 0)}/mtu.`,
+      formula: `ln(P_APT) = β₀ + β_west·ln(I_west) + β_cn·ln(I_cn) + β_tool·ln(I_tool) ;  Smearing = ${fmt(EM.duan_smearing_factor, 4)} ;  Lead(21d) = +${fmt(EM.lead_21d_corr_eu_apt, 3)}`,
+      meta: `12 pure-play constituents (USD-normalized) · 21-day forward lead r = +${fmt(EM.lead_21d_corr_eu_apt, 3)} · Level R² = ${fmt(EM.r2, 4)}`,
       refs: ['Fama & French (1993) Factor Construction', 'Duan (1983) Nonparametric Smearing', 'MacKinlay (1997) Event-Study Econometrics']
     },
     {
       id: 'M3',
       color: C.factor,
       title: 'Value-Chain & Industrial Cointegrated Factor Model',
-      body: 'Utilizes non-circular physical value-chain intermediates: European Ferrotungsten netback ($1,119/mtu-eq), China 65% Concentrate ($714/mtu), China Tungsten Powder netback ($843/mtu-eq), and Hardmetal Tooling/REMX. Incorporates Duan (1983) smearing correction (factor 1.0629) to eliminate retransformation bias. Achieves Return R² = 0.5446 and Level R² = 0.8550 with interior elasticities, nowcasting $1,389/mtu.',
-      formula: 'Δln(P) = β_few·Δln(FeW) + β_conc·Δln(Conc) + β_pwd·Δln(Pwd) + β_tool·Δln(Tool) + β_cu·Δln(Cu) ;  Duan = 1.0629',
-      meta: 'Monthly return R² = 0.545 · Level R² = 0.855 · FeW netback +0.74 lead · Interior Elasticities',
+      body: `Utilizes non-circular physical value-chain intermediates: European Ferrotungsten netback ($${fmt(euFewNb, 0)}/mtu-eq), China 65% Concentrate ($${fmt(cnConcVal, 0)}/mtu), China Tungsten Powder netback ($${fmt(cnPwdNb, 0)}/mtu-eq), and Hardmetal Tooling/REMX. Incorporates Duan (1983) smearing correction (factor ${fmt(FM.duan_smearing_factor, 4)}) to eliminate retransformation bias. Achieves Return R² = ${fmt(FM.r2, 4)} and Level R² = ${fmt(FM.level_r2, 4)} with interior elasticities, nowcasting $${fmt(facVal, 0)}/mtu.`,
+      formula: `Δln(P) = β_few·Δln(FeW) + β_conc·Δln(Conc) + β_pwd·Δln(Pwd) + β_tool·Δln(Tool) + β_cu·Δln(Cu) ;  Duan = ${fmt(FM.duan_smearing_factor, 4)}`,
+      meta: `Monthly return R² = ${fmt(FM.r2, 3)} · Level R² = ${fmt(FM.level_r2, 3)} · Interior Elasticities`,
       refs: ['Pindyck & Rotemberg (1990) Co-Movement', 'Duan (1983) Smearing Estimate', 'Stock & Watson (2002) Diffusion Forecasting']
     },
     {
       id: 'M4',
       color: C.kalman,
       title: 'Kalman State-Space Filter & Rauch-Tung-Striebel Backward Smoother',
-      body: 'Bayesian state-space filter with staleness-aware observation variance R_t(days_since_print), upgraded with a full Rauch-Tung-Striebel (1965) backward smoother pass and exact log-normal variance correction exp(x̂ + ½P). Eliminates forward-only filtering phase lag. Simultaneously outputs Global Fundamental Fair Value ($1,471/mtu, RTS Smoothed $1,471/mtu, 90% band $1,232–$1,757) and Western Executable Clearing Spot ($1,999/mtu).',
+      body: `Bayesian state-space filter with staleness-aware observation variance R_t(days_since_print), upgraded with a full Rauch-Tung-Striebel (1965) backward smoother pass and exact log-normal variance correction exp(x̂ + ½P). Eliminates forward-only filtering phase lag. Simultaneously outputs Global Fundamental Fair Value ($${fmt(kalVal, 0)}/mtu, 90% band $${fmt(kalBand[0], 0)}–$${fmt(kalBand[1], 0)}) and Western Executable Clearing Spot ($${fmt(westVal, 0)}/mtu).`,
       formula: 'xₜ|ₜ = xₜ|ₜ₋₁ + Kₜ(zₜ − Hxₜ|ₜ₋₁) ;  x̂ˢₜ = x̂ₜ + Cₜ(x̂ˢₜ₊₁ − x̂ₜ₊₁|ₜ) ;  E[P] = exp(x̂ + ½P)',
-      meta: 'RTS Backward Smoothed · Log-normal correction · Global Fair $1,471/mtu · Western Executable $1,999/mtu',
+      meta: `RTS Backward Smoothed · Log-normal correction · Global Fair $${fmt(kalVal, 0)}/mtu · Western Executable $${fmt(westVal, 0)}/mtu`,
       refs: ['Rauch, Tung & Striebel (1965) Backward Smoothing', 'Hamilton (1994) State-Space Models', 'Kalman (1960) Filtering']
     },
     {
@@ -1710,26 +1754,26 @@ function renderMethodology() {
       id: 'M7',
       color: C.m7,
       title: 'Marginal Cost Floor & Greenfield Supply-Security Incentive Model',
-      body: 'Anchors pricing from fundamental cost-curve economics. Evaluates the global 90th-percentile smelting cash cost floor (China domestic concentrate AISC ~$502/mtu + conversion & export freight $94.48/mtu = $596.48/mtu) and the Western Greenfield Incentive Price ($1,575.58/mtu), which incorporates capital recovery for ex-China mine builds ($185/mtu) and a convex inventory scarcity rent derived from M5 stock-to-use coverage: P_scarcity = P_base · (1 + 0.35 · max(0, 1.5 − Cov/1.8)²).',
-      formula: 'Floor = AISC_90 + Trans = $596.48/mtu ;  Incentive = (Floor + CapRec) · (1 + 0.35·max(0, 1.5 − Cov/1.8)²) = $1,575.58/mtu',
-      meta: '90th percentile AISC floor $596/mtu · Greenfield capital recovery $185/mtu · Scarcity rent multiplier 2.016x',
+      body: `Anchors pricing from fundamental cost-curve economics. Evaluates the global 90th-percentile smelting cash cost floor ($${fmt(floorVal, 2)}/mtu) and the Western Greenfield Incentive Price ($${fmt(incVal, 2)}/mtu), which incorporates capital recovery for ex-China mine builds ($${fmt(IM.greenfield_recovery_capex_usd_mtu || 185, 0)}/mtu) and a convex inventory scarcity rent derived from M5 stock-to-use coverage: P_scarcity = P_base · (1 + 0.35 · max(0, 1.5 − Cov/1.8)²).`,
+      formula: `Floor = AISC_90 + Trans = $${fmt(floorVal, 2)}/mtu ;  Incentive = $${fmt(incVal, 2)}/mtu`,
+      meta: `90th percentile AISC floor $${fmt(floorVal, 0)}/mtu · Greenfield capital recovery $${fmt(IM.greenfield_recovery_capex_usd_mtu || 185, 0)}/mtu · Scarcity multiplier ${fmt(IM.scarcity_multiplier || 1.145, 3)}x`,
       refs: ['Hotelling (1931) Economics of Exhaustible Resources', 'Crowson (2008) Mining Marginal Cost Curves']
     },
     {
       id: 'M8',
       color: C.m8,
       title: 'Vector Error Correction Model (VECM) 21-Day Lead-Lag Impulse Nowcast',
-      body: 'Formal dynamic nowcast incorporating short-term leading market momentum. Fuses cointegrated long-term equilibrium ($1,471/mtu) with the 21-day lead log-return impulses of Pure-Play Equities (β = 0.32), European Ferrotungsten (β = 0.28), and China 65% Concentrate (β = 0.18), with error correction adjustment λ = −0.05/wk. Nowcasts $1,214.17/mtu reflecting the recent cooling impulse across upstream feedstocks.',
-      formula: 'Δln(P_t) = α(ln(P_t-1) − β₀ − β·X_t-1) + Σ γ_i·Δln(X_i,t-21d) = $1,214.17/mtu (-17.5% momentum impulse)',
-      meta: 'Johansen Cointegration · 21-day lead impulses (Equities 0.32, FeW 0.28, Conc 0.18) · λ = −0.05/wk',
+      body: `Formal dynamic nowcast incorporating short-term leading market momentum. Fuses cointegrated long-term equilibrium ($${fmt(VM.coint_base_usd_mtu || kalVal, 0)}/mtu) with the 21-day lead log-return impulses of Pure-Play Equities, European Ferrotungsten, and China 65% Concentrate, with error correction adjustment λ = ${fmt(VM.error_correction_lambda || -0.18, 4)}. Nowcasts $${fmt(vecmVal, 2)}/mtu reflecting a ${vecmImp >= 0 ? '+' : ''}${fmt(vecmImp, 1)}% leading momentum impulse.`,
+      formula: `Δln(P_t) = α(ln(P_t-1) − β₀ − β·X_t-1) + Σ γ_i·Δln(X_i,t-21d) = $${fmt(vecmVal, 2)}/mtu (${vecmImp >= 0 ? '+' : ''}${fmt(vecmImp, 1)}% momentum impulse)`,
+      meta: `Johansen Cointegration · 21-day lead impulses · λ = ${fmt(VM.error_correction_lambda || -0.18, 4)}`,
       refs: ['Johansen (1991) Cointegration VAR Models', 'Engle & Granger (1987) Error-Correction Representation']
     },
     {
       id: 'M9',
       color: C.m9,
       title: 'Downstream Value-in-Use Netback Parity Model',
-      body: 'Derived from downstream end-product economics based on ITIA consumption shares: Cemented Carbides (62% share, netback derived from tungsten powder and carbide inserts at $1,180/mtu), Specialty Steels & Superalloys (24% share, netback derived from European 75% Ferrotungsten at $1,118.57/mtu), and Defense / Aerospace Heavy Alloys (14% share, DFARS procurement security price at $1,650/mtu). Synthesizes a composite value-in-use ceiling of $1,232.28/mtu.',
-      formula: 'P_downstream = 0.62·P_carbide($1,180) + 0.24·P_steel_few($1,118.57) + 0.14·P_defense($1,650) = $1,232.28/mtu',
+      body: `Derived from downstream end-product economics based on ITIA consumption shares: Cemented Carbides (62% share at $${fmt(DM.carbide_pillar_usd_mtu || 1219, 0)}/mtu), Specialty Steels & Superalloys (24% share from European 75% Ferrotungsten at $${fmt(DM.steel_pillar_usd_mtu || 1109, 2)}/mtu), and Defense / Aerospace Heavy Alloys (14% share, DFARS procurement security price at $${fmt(DM.defense_pillar_usd_mtu || 1823, 0)}/mtu). Synthesizes a composite value-in-use ceiling of $${fmt(downVal, 2)}/mtu.`,
+      formula: `P_downstream = 0.62·P_carbide($${fmt(DM.carbide_pillar_usd_mtu || 1219, 0)}) + 0.24·P_steel_few($${fmt(DM.steel_pillar_usd_mtu || 1109, 0)}) + 0.14·P_defense($${fmt(DM.defense_pillar_usd_mtu || 1823, 0)}) = $${fmt(downVal, 2)}/mtu`,
       meta: 'ITIA end-use shares (Carbide 62%, Steel FeW 24%, Defense 14%) · Derived downstream willingness-to-pay',
       refs: ['ITIA Tungsten End-Use Distribution', 'DFARS 225.7018 Strategic Materials Standards']
     }
@@ -1748,20 +1792,33 @@ function renderMethodology() {
 
   // Provenance Table
   const prov = [
-    ['Final ROW Assumed Tungsten Price ($1,717/mtu | $151,988/t APT)', 'TIER-3', '10-Lens Weighted Multi-Model Synthesis (M0, M4_WEST, M4_GLOBAL, M8_VECM, M3, M2, M9, M7, M5, M1)', 'FINAL BENCHMARK'],
-    ['CIF Rotterdam Benchmark Anchors ($330 baseline, $3,050 Jul 17, $3,139.50 Jul 24, $2,700 Oct 23)', 'TIER-1', 'ISBP / Fastmarkets via company filings & industry newsletters', 'VERIFIED'],
+    [`Final ROW Assumed Tungsten Price ($${fmt(rowVal, 0)}/mtu | $${fmt(rowVal * MTU_PER_T, 0)}/t APT)`, 'TIER-3', '10-Lens Weighted Multi-Model Synthesis (M0, M4_WEST, M4_GLOBAL, M8_VECM, M3, M2, M9, M7, M5, M1)', 'FINAL BENCHMARK'],
+    [`CIF Rotterdam Benchmark Anchors ($330 baseline, $3,050 Jul 17, $3,139.50 Jul 24, $${fmt(rotVal, 0)} ${rotDate})`, 'TIER-1', 'ISBP / Fastmarkets via company filings & industry newsletters', 'VERIFIED'],
     ['China Dual-Use Export Controls (25 products restricted)', 'TIER-1', 'MOFCOM / General Administration of Customs Notice No. 3 / 2025', 'VERIFIED'],
-    ['China Domestic APT, Concentrate 65%, FeW 70%, Powder (1,769 observations)', 'TIER-1', 'CTIA daily dispatches, SMM, and Jiangxi smelter contract floor guides', 'VERIFIED'],
+    ['China Domestic APT, Concentrate 65%, FeW 70%, Powder (6 physical streams)', 'TIER-1', 'CTIA daily dispatches, SMM, and Jiangxi smelter contract floor guides', 'VERIFIED'],
     ['Pure-Play Equities (12 tickers: ALM, GMET, EQR, TUN, FWZ, TGN, G6M, Zhangyuan, Xiamen, CTHT, KMT, Sandvik)', 'TIER-2', 'Yahoo Finance / Official Stock Exchange Daily Closes (USD-Normalized)', 'MARKET DATA'],
     ['Supply-Demand Balance (5,570 t deficit 2025, 2,330 t 2026, 85,000 t supply)', 'TIER-2', 'Sangdong NI 43-101 Technical Report via Almonty filings', 'COMPANY FILING'],
     ['Synthetic Forward Curve (Spot to 24M C¹ Hermite Spline)', 'TIER-3', 'Tungsten Desk Econometric Engine V4 (Lead Impulses + DFARS Restocking Hump)', 'NOWCAST / MODEL'],
-    ['Kalman Global Fair Value ($1,471/mtu) & Western Executable ($1,999/mtu)', 'TIER-3', 'Staleness-aware Bayesian state-space + RTS backward smoother pass', 'NOWCAST / MODEL'],
-    ['M7 Marginal Cost Floor ($596/mtu) & Greenfield Incentive ($1,576/mtu)', 'TIER-3', '90th percentile smelting AISC + Western capital recovery + inventory scarcity rent', 'MODEL / BENCHMARK'],
-    ['M8 VECM 21-Day Lead-Lag Impulse Nowcast ($1,214/mtu)', 'TIER-3', 'Johansen cointegrated anchor + 21-day momentum impulse (-17.5%)', 'NOWCAST / MODEL'],
-    ['M9 Downstream Value-in-Use Netback Parity ($1,232/mtu)', 'TIER-3', 'ITIA end-use weighted netback (Carbide 62%, Steel FeW 24%, Defense 14%)', 'MODEL / BENCHMARK'],
+    [`Kalman Global Fair Value ($${fmt(kalVal, 0)}/mtu) & Western Executable ($${fmt(westVal, 0)}/mtu)`, 'TIER-3', 'Staleness-aware Bayesian state-space + RTS backward smoother pass', 'NOWCAST / MODEL'],
+    [`M7 Marginal Cost Floor ($${fmt(floorVal, 0)}/mtu) & Greenfield Incentive ($${fmt(incVal, 0)}/mtu)`, 'TIER-3', '90th percentile smelting AISC + Western capital recovery + inventory scarcity rent', 'MODEL / BENCHMARK'],
+    [`M8 VECM 21-Day Lead-Lag Impulse Nowcast ($${fmt(vecmVal, 0)}/mtu)`, 'TIER-3', `Johansen cointegrated anchor + 21-day momentum impulse (${vecmImp >= 0 ? '+' : ''}${fmt(vecmImp, 1)}%)`, 'NOWCAST / MODEL'],
+    [`M9 Downstream Value-in-Use Netback Parity ($${fmt(downVal, 0)}/mtu)`, 'TIER-3', 'ITIA end-use weighted netback (Carbide 62%, Steel FeW 24%, Defense 14%)', 'MODEL / BENCHMARK'],
     ['USGS Tungsten Unit Value 1900–2026 (127 Annual Points)', 'TIER-2', 'USGS ds140 Historical Statistics + Mineral Commodity Summaries (Argus)', 'PUBLIC DATA'],
     ['Verified News & Regulatory Wire', 'TIER-2', 'Google News RSS & publisher-verified press releases', 'AGGREGATED']
   ];
+
+  if ($('#caveatList')) {
+    $('#caveatList').innerHTML = `
+      <li><strong>Final ROW Assumed Composite Price (M6):</strong> Weighted benchmark ($${fmt(rowVal, 0)}/mtu | $${fmt(rowVal * MTU_PER_T, 0)}/t) combining Ex-China Spot &amp; Executable Clearing (30%), Econometric Lead &amp; Value-Chain Nowcasts (44%), and Physical Netback, Incentive Cost Floor &amp; Balance Anchors (26%) to represent a realistic clearing price for Rest-of-World commercial and project valuation. Cross-checked with Log-Geometric Mean ($${fmt(geoVal, 0)}/mtu), Bates-Granger Precision ($${fmt(bgVal, 0)}/mtu), and Trimmed Mean ($${fmt(trimVal, 0)}/mtu).</li>
+      <li><strong>Physical Assessment Illiquidity:</strong> CIF Rotterdam assessments reflect reported bilateral transactions and survey bids. With Chinese APT exports severely restricted, Western transaction volumes are thin. The Rotterdam spot assessment ($${fmt(rotVal, 0)}/mtu as of ${rotDate}) reflects urgent Western unhedged restocking rather than long-term clearing value.</li>
+      <li><strong>China Domestic Pricing Integrity:</strong> Domestic Chinese APT ($${fmt(cnDomVal * MTU_PER_T, 0)}/t = $${fmt(cnDomVal, 0)}/mtu) and 65% Concentrate ($${fmt(cnConcVal, 0)}/mtu) are backed by verified physical transaction records from CTIA, SMM, and Jiangxi smelters.</li>
+      <li><strong>M2 Pure-Play Equities:</strong> The equity model extracts an implied spot price ($${fmt(eqVal, 0)}/mtu) via centered constrained cointegrated log-return regression across all 12 pure-play companies in USD with Duan (1983) smearing (R² = ${fmt(EM.r2, 3)}). Equities lead physical APT by 21 trading days (r = +${fmt(EM.lead_21d_corr_eu_apt, 3)}), acting as an empirical early-warning indicator.</li>
+      <li><strong>M4 Kalman State-Space Fusion:</strong> Fuses M0, M1, M2, and M3 with staleness-aware dynamic inverse-variance weighting and backward Rauch-Tung-Striebel (RTS) smoothing, yielding a Global Fundamental Fair Value of $${fmt(kalVal, 0)}/mtu (90% band $${fmt(kalBand[0], 0)}–$${fmt(kalBand[1], 0)}/mtu) and a Western Executable Nowcast of $${fmt(westVal, 0)}/mtu.</li>
+      <li><strong>M5 Supply-Demand Equilibrium:</strong> Calibrated using Almonty Sangdong NI 43-101 deficit projections (5,570 t in 2025, 2,330 t in 2026), secondary price-elastic scrap elasticity, and 2.0% baseline demand CAGR. Inventory coverage is modeled since strategic reserves are not publicly disclosed.</li>
+      <li><strong>M7–M9 Price Discovery Lenses:</strong> M7 captures the 90th-percentile marginal smelting AISC floor ($${fmt(floorVal, 0)}/mtu) and Western DFARS greenfield incentive clearing price ($${fmt(incVal, 0)}/mtu); M8 nowcasts the 21-day econometric lead-lag impulse ($${fmt(vecmVal, 0)}/mtu); M9 computes ITIA downstream value-in-use netback parity ($${fmt(downVal, 0)}/mtu).</li>
+      <li><strong>Research Prototype:</strong> Tungsten Desk is an institutional market research prototype. Nothing herein constitutes investment advice, trading solicitation, or hedging counsel.</li>
+    `;
+  }
 
   $('#provTable tbody').innerHTML = prov.map(r => `
     <tr>

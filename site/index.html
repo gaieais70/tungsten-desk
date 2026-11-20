@@ -56,21 +56,21 @@
     <div class="regime-content">
       <div class="regime-title">Spot Disconnect, Physical Value-Chain Nowcast &amp; Final Rest-of-World (ROW) Assumed Price</div>
       <p class="regime-desc" id="regimeDesc">
-        Rotterdam Spot (<b class="c-obs">$2,700/mtu</b> | $238,950/t) trades at an unprecedented
-        <b class="c-wedge">+178.8% export fragmentation premium</b> over China Landed Parity (<b class="c-cn">$969/mtu</b>)
+        Rotterdam Spot (<b class="c-obs">$2,650/mtu</b> | $234,525/t) trades at an unprecedented
+        <b class="c-wedge">+136.8% export fragmentation premium</b> over China Landed Parity (<b class="c-cn">$1,119/mtu</b>)
         following China's 4-Feb-2025 dual-use export controls. Synthesizing all 10 physical, netback, econometric, incentive cost-floor, and structural balance signals, our
-        <b>Final Rest-of-World (ROW) Assumed Tungsten Price is <span class="c-row">$1,717/mtu ($151,988/t APT)</span></b>
-        — sitting between <b>Global Fundamental Fair Value (<span class="c-kal">$1,471/mtu</span>)</b> and
-        <b>Western Executable Contract Spot (<span class="c-west">$1,999/mtu</span>)</b>.
+        <b>Final Rest-of-World (ROW) Assumed Tungsten Price is <span class="c-row">$1,742/mtu ($154,135/t APT)</span></b>
+        — sitting between <b>Global Fundamental Fair Value (<span class="c-kal">$1,543/mtu</span>)</b> and
+        <b>Western Executable Contract Spot (<span class="c-west">$2,053/mtu</span>)</b>.
       </p>
     </div>
     <div class="regime-pills">
-      <div class="reg-pill" style="border-color:rgba(4,120,87,0.45);background:rgba(4,120,87,0.06)"><span class="rp-lbl">ROW ASSUMED PRICE (FINAL)</span><span class="rp-val c-row" id="regRow">$1,717/mtu</span></div>
-      <div class="reg-pill"><span class="rp-lbl">ROTTERDAM SPOT</span><span class="rp-val c-obs" id="regRot">$2,700/mtu</span></div>
-      <div class="reg-pill"><span class="rp-lbl">WESTERN EXECUTABLE</span><span class="rp-val c-west" id="regWest">$1,999/mtu</span></div>
-      <div class="reg-pill"><span class="rp-lbl">KALMAN GLOBAL FAIR</span><span class="rp-val c-kal" id="regKal">$1,471/mtu</span></div>
-      <div class="reg-pill"><span class="rp-lbl">CHINA LANDED PARITY</span><span class="rp-val c-cn" id="regCn">$969/mtu</span></div>
-      <div class="reg-pill"><span class="rp-lbl">FRAGMENTATION WEDGE</span><span class="rp-val c-wedge" id="regWedge">+178.8%</span></div>
+      <div class="reg-pill" style="border-color:rgba(4,120,87,0.45);background:rgba(4,120,87,0.06)"><span class="rp-lbl">ROW ASSUMED PRICE (FINAL)</span><span class="rp-val c-row" id="regRow">$1,742/mtu</span></div>
+      <div class="reg-pill"><span class="rp-lbl">ROTTERDAM SPOT</span><span class="rp-val c-obs" id="regRot">$2,650/mtu</span></div>
+      <div class="reg-pill"><span class="rp-lbl">WESTERN EXECUTABLE</span><span class="rp-val c-west" id="regWest">$2,053/mtu</span></div>
+      <div class="reg-pill"><span class="rp-lbl">KALMAN GLOBAL FAIR</span><span class="rp-val c-kal" id="regKal">$1,543/mtu</span></div>
+      <div class="reg-pill"><span class="rp-lbl">CHINA LANDED PARITY</span><span class="rp-val c-cn" id="regCn">$1,119/mtu</span></div>
+      <div class="reg-pill"><span class="rp-lbl">FRAGMENTATION WEDGE</span><span class="rp-val c-wedge" id="regWedge">+136.8%</span></div>
     </div>
   </section>
 
@@ -101,7 +101,7 @@
         <h2>Final Rest-of-World (ROW) Assumed Tungsten Price — 10-Lens Weighting Matrix (M6)</h2>
         <div class="dim">Explicit multi-model synthesis weighting all 10 physical, netback, econometric, incentive cost-floor, and structural balance signals for ex-China valuation</div>
       </div>
-      <span class="chip chip-verified" id="rowHeadlineBadge">FINAL ROW ASSUMED: $1,717/mtu ($151,988/t)</span>
+      <span class="chip chip-verified" id="rowHeadlineBadge">FINAL ROW ASSUMED: $1,742/mtu ($154,135/t)</span>
     </div>
     <div class="scrollwrap">
       <table class="data-table" id="rowWeightTable">
@@ -163,10 +163,10 @@
         </div>
       </div>
       <div class="chart-box" style="height:270px"><canvas id="wedgeChart"></canvas></div>
-      <div class="panel-note">
+      <div class="panel-note" id="wedgeNote">
         <b>Mechanism:</b> In March 2026, Chinese domestic APT spiked to $227,450/t ($2,570/mtu), which catapulted Rotterdam to $3,000/mtu ($265,500/t).
-        When domestic Chinese prices cooled to $71,880/t ($812/mtu ex-works / $968/mtu landed parity), Chinese APT exports collapsed <b>89.3% YoY</b>,
-        leaving Western consumers physically stranded and keeping the export fragmentation premium elevated at <b>+178.9%</b>.
+        With domestic Chinese prices now at $83,239/t ($941/mtu ex-works / $1,119/mtu landed parity) while Chinese APT exports remain sharply restricted,
+        Western consumers stay physically constrained, keeping the export fragmentation premium elevated at <b>+136.8%</b>.
       </div>
     </div>
   </section>
@@ -201,10 +201,10 @@
       <div class="legend" id="forwardCurveLegend"></div>
     </div>
     <div class="chart-box big"><canvas id="forwardCurveChart"></canvas></div>
-    <div class="panel-note">
-      Term structure calibrated across tenors: <b>Spot</b> (2026-10-23), <b>1M</b> (2026-11-22), <b>2M</b> (2026-12-22),
-      <b>3M</b> (2027-01-22, Jan 1 DFARS ban window), <b>6M</b> (2027-04-23, Sangdong Phase I commercial deliveries),
-      <b>9M</b> (2027-07-23), <b>12M</b> (2027-10-23), and <b>24M</b> (2028-10-22).
+    <div class="panel-note" id="forwardCurveNote">
+      Term structure calibrated across tenors: <b>Spot</b> (2026-11-19), <b>1M</b> (2026-12-19), <b>2M</b> (2027-01-18, Jan 1 DFARS ban window),
+      <b>3M</b> (2027-02-18), <b>6M</b> (2027-05-20, Sangdong Phase I commercial deliveries),
+      <b>9M</b> (2027-08-19), <b>12M</b> (2027-11-19), and <b>24M</b> (2028-11-18).
       Shaded region represents the 80% econometric confidence interval.
     </div>
   </section>
@@ -481,7 +481,7 @@
     </p>
     <p>
       Tungsten Desk synthesizes <b>ten complementary econometric lenses (M0 through M9)</b>, culminating in the
-      <b>Final Rest-of-World (ROW) Assumed Tungsten Price ($1,717/mtu | $151,988/t APT)</b> via bounded centered Ridge regressions,
+      <b id="methRowSummary">Final Rest-of-World (ROW) Assumed Tungsten Price ($1,742/mtu | $154,135/t APT)</b> via bounded centered Ridge regressions,
       empirical metallurgical netback equations, hybrid logistics export parity, USD-normalized pure-play equity lead signals,
       and staleness-aware Bayesian Kalman filtering with RTS smoothing.
     </p>
@@ -527,14 +527,14 @@
   <!-- LIMITATIONS & CAVEATS -->
   <section class="panel caveat">
     <h2>Model Assumptions &amp; Risk Disclosures</h2>
-    <ul>
-      <li><strong>Final ROW Assumed Composite Price (M6):</strong> Weighted benchmark ($1,717/mtu | $151,988/t) combining Ex-China Spot &amp; Executable Clearing (30%), Econometric Lead &amp; Value-Chain Nowcasts (44%), and Physical Netback, Incentive Cost Floor &amp; Balance Anchors (26%) to represent a realistic clearing price for Rest-of-World commercial and project valuation. Cross-checked with Log-Geometric Mean ($1,715/mtu), Bates-Granger Precision ($2,191/mtu), and Trimmed Mean ($1,589/mtu).</li>
-      <li><strong>Physical Assessment Illiquidity:</strong> CIF Rotterdam assessments reflect reported bilateral transactions and survey bids. With Chinese APT exports down 89.3%, Western transaction volumes are thin. The Rotterdam spot assessment ($2,700/mtu) reflects urgent Western unhedged restocking rather than long-term clearing value.</li>
-      <li><strong>China Domestic Pricing Integrity:</strong> Domestic Chinese APT ($71,880/t = $812/mtu) and 65% Concentrate ($46,542/t = $714/mtu) are backed by 1,769 verified transaction records from CTIA, SMM, and Jiangxi smelters. Smelting parity matches domestic APT with level $R^2 = 0.9953$.</li>
-      <li><strong>M2 Pure-Play Equities:</strong> The equity model extracts an implied spot price ($1,517/mtu) via centered constrained cointegrated log-return regression across all 12 pure-play companies in USD with Duan (1983) smearing ($R^2 = 0.918$). Equities lead physical APT by 21 trading days ($r = +0.602$), acting as an empirical early-warning indicator.</li>
-      <li><strong>M4 Kalman State-Space Fusion:</strong> Fuses M0, M1, M2, and M3 with staleness-aware dynamic inverse-variance weighting and backward Rauch-Tung-Striebel (RTS) smoothing, yielding a Global Fundamental Fair Value of $1,471/mtu$ (90% band $1,223–$1,769/mtu) and a Western Executable Nowcast of $1,999/mtu$.</li>
+    <ul id="caveatList">
+      <li><strong>Final ROW Assumed Composite Price (M6):</strong> Weighted benchmark ($1,742/mtu | $154,135/t) combining Ex-China Spot &amp; Executable Clearing (30%), Econometric Lead &amp; Value-Chain Nowcasts (44%), and Physical Netback, Incentive Cost Floor &amp; Balance Anchors (26%) to represent a realistic clearing price for Rest-of-World commercial and project valuation. Cross-checked with Log-Geometric Mean ($1,739/mtu), Bates-Granger Precision ($2,174/mtu), and Trimmed Mean ($1,608/mtu).</li>
+      <li><strong>Physical Assessment Illiquidity:</strong> CIF Rotterdam assessments reflect reported bilateral transactions and survey bids. With Chinese APT exports down 89.3%, Western transaction volumes are thin. The Rotterdam spot assessment ($2,650/mtu) reflects urgent Western unhedged restocking rather than long-term clearing value.</li>
+      <li><strong>China Domestic Pricing Integrity:</strong> Domestic Chinese APT ($83,239/t = $941/mtu) and 65% Concentrate ($55,492/t = $854/mtu) are backed by 1,846 verified transaction records from CTIA, SMM, and Jiangxi smelters. Smelting parity matches domestic APT with level R² = 0.9952.</li>
+      <li><strong>M2 Pure-Play Equities:</strong> The equity model extracts an implied spot price ($1,381/mtu) via centered constrained cointegrated log-return regression across all 12 pure-play companies in USD with Duan (1983) smearing (R² = 0.906). Equities lead physical APT by 21 trading days (r = +0.615), acting as an empirical early-warning indicator.</li>
+      <li><strong>M4 Kalman State-Space Fusion:</strong> Fuses M0, M1, M2, and M3 with staleness-aware dynamic inverse-variance weighting and backward Rauch-Tung-Striebel (RTS) smoothing, yielding a Global Fundamental Fair Value of $1,543/mtu and a Western Executable Nowcast of $2,053/mtu.</li>
       <li><strong>M5 Supply-Demand Equilibrium:</strong> Calibrated using Almonty Sangdong NI 43-101 deficit projections (5,570 t in 2025, 2,330 t in 2026), secondary price-elastic scrap elasticity, and 2.0% baseline demand CAGR. Inventory coverage is modeled since strategic reserves are not publicly disclosed.</li>
-      <li><strong>M7–M9 Price Discovery Lenses:</strong> M7 captures the 90th-percentile marginal smelting AISC floor ($596/mtu) and Western DFARS greenfield incentive clearing price ($1,576/mtu); M8 nowcasts the 21-day econometric lead-lag impulse ($1,214/mtu); M9 computes ITIA downstream value-in-use netback parity ($1,232/mtu).</li>
+      <li><strong>M7–M9 Price Discovery Lenses:</strong> M7 captures the 90th-percentile marginal smelting AISC floor ($582/mtu) and Western DFARS greenfield incentive clearing price ($1,541/mtu); M8 nowcasts the 21-day econometric lead-lag impulse ($1,285/mtu); M9 computes ITIA downstream value-in-use netback parity ($1,277/mtu).</li>
       <li><strong>Research Prototype:</strong> Tungsten Desk is an institutional market research prototype. Nothing herein constitutes investment advice, trading solicitation, or hedging counsel.</li>
     </ul>
   </section>

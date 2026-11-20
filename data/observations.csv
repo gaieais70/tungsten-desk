@@ -1768,3 +1768,80 @@ date,stream,low,high,unit,source,url,note,conf
 2026-10-23,apt_eu_usd_mtu,2500.0,2900.0,USD/mtu,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53697.html,"Tungsten Concentrate Prices Rise 12% This Week - October 23, 2026",verified
 2026-10-23,few_eu_usd_kg,145.0,160.0,USD/kg W,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53697.html,"Tungsten Concentrate Prices Rise 12% This Week - October 23, 2026",verified
 2026-10-23,powder_cn_rmb_t,750000.0,750000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53697.html,"Tungsten Concentrate Prices Rise 12% This Week - October 23, 2026",verified
+2026-10-26,apt_cn_rmb_t,500000.0,530000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53707.html,"Tungsten Scrap Prices Rise - October 26, 2026",verified
+2026-10-26,conc65_cn_rmb_t,310000.0,330000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53707.html,"Tungsten Scrap Prices Rise - October 26, 2026",verified
+2026-10-26,powder_cn_rmb_t,740000.0,770000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53707.html,"Tungsten Scrap Prices Rise - October 26, 2026",verified
+2026-10-27,apt_cn_rmb_t,500000.0,530000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53735.html,"Tungsten Prices Remain Firm - October 27, 2026",verified
+2026-10-27,conc65_cn_rmb_t,320000.0,340000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53735.html,"Tungsten Prices Remain Firm - October 27, 2026",verified
+2026-10-27,few_cn_rmb_t,510000.0,510000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53735.html,"Tungsten Prices Remain Firm - October 27, 2026",verified
+2026-10-27,powder_cn_rmb_t,760000.0,800000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53735.html,"Tungsten Prices Remain Firm - October 27, 2026",verified
+2026-10-28,apt_cn_rmb_t,500000.0,520000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53746.html,"Tungsten Prices Remain Cautiously Stable - October 28, 2026",verified
+2026-10-28,apt_eu_usd_mtu,2450.0,2900.0,USD/mtu,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53746.html,"Tungsten Prices Remain Cautiously Stable - October 28, 2026",verified
+2026-10-28,conc65_cn_rmb_t,320000.0,340000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53746.html,"Tungsten Prices Remain Cautiously Stable - October 28, 2026",verified
+2026-10-28,few_cn_rmb_t,510000.0,510000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53746.html,"Tungsten Prices Remain Cautiously Stable - October 28, 2026",verified
+2026-10-28,few_eu_usd_kg,145.0,160.0,USD/kg W,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53746.html,"Tungsten Prices Remain Cautiously Stable - October 28, 2026",verified
+2026-10-28,powder_cn_rmb_t,720000.0,760000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53746.html,"Tungsten Prices Remain Cautiously Stable - October 28, 2026",verified
+2026-10-29,apt_cn_rmb_t,600000.0,600000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53755.html,"Will Ammonium Paratungstate (APT) Price Return to 600,000?",verified
+2026-10-29,conc65_cn_rmb_t,400000.0,400000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53755.html,"Will Ammonium Paratungstate (APT) Price Return to 600,000?",verified
+2026-10-29,powder_cn_rmb_t,800000.0,800000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53755.html,"Will Ammonium Paratungstate (APT) Price Return to 600,000?",verified
+2026-10-30,conc65_cn_rmb_t,350000.0,350000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53764.html,Tungsten Market Sees Initial Decline Followed by Recovery in October 2026,verified
+2026-10-30,powder_cn_rmb_t,800000.0,800000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53764.html,Tungsten Market Sees Initial Decline Followed by Recovery in October 2026,verified
+2026-11-02,apt_eu_usd_mtu,2450.0,2900.0,USD/mtu,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53777.html,"Tungsten Powder Price Remain Firm - November 2, 2026",verified
+2026-11-02,conc65_cn_rmb_t,350000.0,350000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53777.html,"Tungsten Powder Price Remain Firm - November 2, 2026",verified
+2026-11-02,few_eu_usd_kg,145.0,155.0,USD/kg W,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53777.html,"Tungsten Powder Price Remain Firm - November 2, 2026",verified
+2026-11-02,powder_cn_rmb_t,800000.0,800000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53777.html,"Tungsten Powder Price Remain Firm - November 2, 2026",verified
+2026-11-03,conc65_cn_rmb_t,373750.0,373750.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53796.html,"Tungsten Carbide Powder Price Returns to RMB 800/kg - November 3, 2026",verified
+2026-11-03,few_cn_rmb_t,520000.0,520000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53796.html,"Tungsten Carbide Powder Price Returns to RMB 800/kg - November 3, 2026",verified
+2026-11-03,powder_cn_rmb_t,810000.0,850000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53796.html,"Tungsten Carbide Powder Price Returns to RMB 800/kg - November 3, 2026",verified
+2026-11-04,apt_cn_rmb_t,530000.0,550000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53833.html,"Tungsten Scrap Prices Strengthen - November 4, 2026",verified
+2026-11-04,conc65_cn_rmb_t,350000.0,360000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53833.html,"Tungsten Scrap Prices Strengthen - November 4, 2026",verified
+2026-11-04,few_cn_rmb_t,520000.0,520000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53833.html,"Tungsten Scrap Prices Strengthen - November 4, 2026",verified
+2026-11-05,apt_cn_rmb_t,550000.0,550000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53856.html,"Tungsten Prices Remain Firm - November 5, 2026",verified
+2026-11-05,apt_eu_usd_mtu,2450.0,2900.0,USD/mtu,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53856.html,"Tungsten Prices Remain Firm - November 5, 2026",verified
+2026-11-05,conc65_cn_rmb_t,364000.0,364000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53856.html,"Tungsten Prices Remain Firm - November 5, 2026",verified
+2026-11-05,few_cn_rmb_t,530000.0,530000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53856.html,"Tungsten Prices Remain Firm - November 5, 2026",verified
+2026-11-05,few_eu_usd_kg,145.0,155.0,USD/kg W,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53856.html,"Tungsten Prices Remain Firm - November 5, 2026",verified
+2026-11-05,powder_cn_rmb_t,840000.0,840000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53856.html,"Tungsten Prices Remain Firm - November 5, 2026",verified
+2026-11-06,apt_cn_rmb_t,550000.0,550000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53857.html,"Tungsten Concentrate Price Rise Over 7% This Week - November 6, 2026",verified
+2026-11-06,conc65_cn_rmb_t,370000.0,370000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53857.html,"Tungsten Concentrate Price Rise Over 7% This Week - November 6, 2026",verified
+2026-11-06,powder_cn_rmb_t,820000.0,850000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53857.html,"Tungsten Concentrate Price Rise Over 7% This Week - November 6, 2026",verified
+2026-11-09,apt_cn_rmb_t,540000.0,560000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53919.html,"Tungsten Market Hold Steady - November 9, 2026",verified
+2026-11-09,apt_eu_usd_mtu,2450.0,2900.0,USD/mtu,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53919.html,"Tungsten Market Hold Steady - November 9, 2026",verified
+2026-11-09,conc65_cn_rmb_t,360000.0,370000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53919.html,"Tungsten Market Hold Steady - November 9, 2026",verified
+2026-11-09,few_cn_rmb_t,510000.0,540000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53919.html,"Tungsten Market Hold Steady - November 9, 2026",verified
+2026-11-09,few_eu_usd_kg,145.0,155.0,USD/kg W,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53919.html,"Tungsten Market Hold Steady - November 9, 2026",verified
+2026-11-09,powder_cn_rmb_t,820000.0,850000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53919.html,"Tungsten Market Hold Steady - November 9, 2026",verified
+2026-11-10,apt_cn_rmb_t,550000.0,550000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53946.html,"Tungsten Concentrate Price Holds Firm - November 10, 2026",verified
+2026-11-10,apt_eu_usd_mtu,2450.0,2900.0,USD/mtu,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53946.html,"Tungsten Concentrate Price Holds Firm - November 10, 2026",verified
+2026-11-10,conc65_cn_rmb_t,379000.0,379000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53946.html,"Tungsten Concentrate Price Holds Firm - November 10, 2026",verified
+2026-11-10,few_cn_rmb_t,530000.0,530000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53946.html,"Tungsten Concentrate Price Holds Firm - November 10, 2026",verified
+2026-11-10,few_eu_usd_kg,145.0,157.0,USD/kg W,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53946.html,"Tungsten Concentrate Price Holds Firm - November 10, 2026",verified
+2026-11-10,powder_cn_rmb_t,840000.0,840000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53946.html,"Tungsten Concentrate Price Holds Firm - November 10, 2026",verified
+2026-11-11,apt_cn_rmb_t,540000.0,560000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53978.html,"Tungsten Powder Price Rises - November 11, 2026",verified
+2026-11-11,conc65_cn_rmb_t,370000.0,380000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53978.html,"Tungsten Powder Price Rises - November 11, 2026",verified
+2026-11-11,few_cn_rmb_t,510000.0,540000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53978.html,"Tungsten Powder Price Rises - November 11, 2026",verified
+2026-11-11,powder_cn_rmb_t,820000.0,850000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/53978.html,"Tungsten Powder Price Rises - November 11, 2026",verified
+2026-11-12,apt_cn_rmb_t,560000.0,560000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54009.html,"Scrap Tungsten Market Rises - November 12, 2026",verified
+2026-11-12,apt_eu_usd_mtu,2400.0,2900.0,USD/mtu,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54009.html,"Scrap Tungsten Market Rises - November 12, 2026",verified
+2026-11-12,conc65_cn_rmb_t,384000.0,384000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54009.html,"Scrap Tungsten Market Rises - November 12, 2026",verified
+2026-11-12,few_cn_rmb_t,540000.0,540000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54009.html,"Scrap Tungsten Market Rises - November 12, 2026",verified
+2026-11-12,few_eu_usd_kg,145.0,157.0,USD/kg W,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54009.html,"Scrap Tungsten Market Rises - November 12, 2026",verified
+2026-11-12,powder_cn_rmb_t,850000.0,850000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54009.html,"Scrap Tungsten Market Rises - November 12, 2026",verified
+2026-11-13,apt_cn_rmb_t,540000.0,560000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54038.html,"Tungsten Prices Remain Stable - November 13, 2026",verified
+2026-11-13,conc65_cn_rmb_t,370000.0,380000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54038.html,"Tungsten Prices Remain Stable - November 13, 2026",verified
+2026-11-13,few_cn_rmb_t,540000.0,540000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54038.html,"Tungsten Prices Remain Stable - November 13, 2026",verified
+2026-11-13,powder_cn_rmb_t,850000.0,850000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54038.html,"Tungsten Prices Remain Stable - November 13, 2026",verified
+2026-11-16,apt_cn_rmb_t,540000.0,560000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54041.html,"Tungsten Power Stagnant, Cobalt Powder Rebounds - November 16, 2026",verified
+2026-11-16,apt_eu_usd_mtu,2400.0,2900.0,USD/mtu,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54041.html,"Tungsten Power Stagnant, Cobalt Powder Rebounds - November 16, 2026",verified
+2026-11-16,conc65_cn_rmb_t,360000.0,380000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54041.html,"Tungsten Power Stagnant, Cobalt Powder Rebounds - November 16, 2026",verified
+2026-11-16,few_cn_rmb_t,510000.0,540000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54041.html,"Tungsten Power Stagnant, Cobalt Powder Rebounds - November 16, 2026",verified
+2026-11-16,few_eu_usd_kg,155.0,165.0,USD/kg W,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54041.html,"Tungsten Power Stagnant, Cobalt Powder Rebounds - November 16, 2026",verified
+2026-11-16,powder_cn_rmb_t,820000.0,850000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54041.html,"Tungsten Power Stagnant, Cobalt Powder Rebounds - November 16, 2026",verified
+2026-11-17,apt_cn_rmb_t,540000.0,570000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54082.html,"APT Price Holds Firm - November 17, 2026",verified
+2026-11-17,conc65_cn_rmb_t,360000.0,380000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54082.html,"APT Price Holds Firm - November 17, 2026",verified
+2026-11-17,powder_cn_rmb_t,820000.0,850000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54082.html,"APT Price Holds Firm - November 17, 2026",verified
+2026-11-18,apt_cn_rmb_t,570000.0,570000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54106.html,"Ammonium Paratungstate (APT) Price Increase - November 18, 2026",verified
+2026-11-19,apt_cn_rmb_t,540000.0,570000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54157.html,"Tungsten Market Stagnant, Cobalt Prices Remain Firm - November 19, 2026",verified
+2026-11-19,conc65_cn_rmb_t,360000.0,380000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54157.html,"Tungsten Market Stagnant, Cobalt Prices Remain Firm - November 19, 2026",verified
+2026-11-19,few_cn_rmb_t,510000.0,540000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54157.html,"Tungsten Market Stagnant, Cobalt Prices Remain Firm - November 19, 2026",verified
+2026-11-19,powder_cn_rmb_t,820000.0,850000.0,RMB/t,CTIA / Chinatungsten Online,http://www.ctia.com.cn/en/news/54157.html,"Tungsten Market Stagnant, Cobalt Prices Remain Firm - November 19, 2026",verified

@@ -132,22 +132,22 @@ P_{\text{ROW}}(t) = \; & 0.16 \cdot M0_{\text{APT}} + 0.14 \cdot M4_{\text{West}
 & + 0.10 \cdot M2_{\text{Eq}} + 0.08 \cdot M9_{\text{Down}} + 0.06 \cdot M7_{\text{Inc}} + 0.06 \cdot M5_{\text{Bal}} + 0.06 \cdot M1_{\text{Exp}}
 \end{aligned}$$
 
-### Current Benchmark Summary (as of October 23, 2026)
+### Current Benchmark Summary (as of November 19, 2026)
 
 | Metric | $/mtu WO₃ Basis | $/t APT Basis (88.5% WO₃) |
 |---|---|---|
-| **Final ROW Assumed Price (M6)** | **`$1,717.37/mtu`** | **`$151,988/t APT`** |
-| **90% Econometric Confidence Band** | **`$1,472.03 – $2,003.61/mtu`** | **`$130,275 – $177,319/t APT`** |
-| **Discount vs Observed Rotterdam Spot (M0)** | **`-36.39%`** | (Rotterdam Spot: `$2,700.00/mtu` / `$238,950/t`) |
-| **Premium vs China Landed Export Parity (M1)** | **`+77.30%`** | (China Landed Parity: `$968.59/mtu` / `$85,720/t`) |
-| **12-Month Forward ROW Projection** | **`$1,594.30/mtu`** | **`$141,096/t APT`** |
+| **Final ROW Assumed Price (M6)** | **`$1,741.64/mtu`** | **`$154,135/t APT`** |
+| **90% Econometric Confidence Band** | **`$1,513.65 – $2,003.96/mtu`** | **`$133,958 – $177,350/t APT`** |
+| **Discount vs Observed Rotterdam Spot (M0)** | **`-34.28%`** | (Rotterdam Spot: `$2,650.00/mtu` / `$234,525/t`) |
+| **Premium vs China Landed Export Parity (M1)** | **`+55.66%`** | (China Landed Parity: `$1,118.89/mtu` / `$99,022/t`) |
+| **12-Month Forward ROW Projection** | **`$1,596.10/mtu`** | **`$141,255/t APT`** |
 
 ### Four Alternative Aggregation Benchmarks
 Cross-checked across four independent aggregation estimators to verify benchmark stability:
-1. **Arithmetic Weighted Mean**: **`$1,717.37/mtu`**
-2. **Log-Geometric Mean**: **`$1,715.37/mtu`**
-3. **Bates-Granger Precision (Inverse-Variance)**: **`$2,190.68/mtu`**
-4. **Trimmed Mean (Middle 80%)**: **`$1,589.01/mtu`**
+1. **Arithmetic Weighted Mean**: **`$1,741.64/mtu`**
+2. **Log-Geometric Mean**: **`$1,739.36/mtu`**
+3. **Bates-Granger Precision (Inverse-Variance)**: **`$2,174.18/mtu`**
+4. **Trimmed Mean (Middle 80%)**: **`$1,608.08/mtu`**
 
 ---
 

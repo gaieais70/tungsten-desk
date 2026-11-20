@@ -4,8 +4,9 @@ Runs the complete refresh sequence in a single command:
   1. harvest_market.py: Updates Yahoo Finance daily closes (metals, FX, indices, pure-play equities).
   2. harvest_ctia.py: Checks CTIA / Chinatungsten Online for newly published price reports.
   3. build_observations.py: Ingests verified price quotes into data/observations.csv.
-  4. models.py: Recomputes M0, M1, M2, M3, M4, M5, correlation matrix, and generates site/data/models_output.json.
-  5. extract_news.py: Curates the latest news feed into site/data/news.json.
+  4. supply_demand_model.py: Calibrates M5 structural 2025-2035 supply-demand balance into data/supply_demand_output.json.
+  5. models.py: Recomputes V4 models (M0-M9), 10-lens ROW composite, forward curve, and generates site/data/models_output.json.
+  6. extract_news.py: Curates the latest news feed into site/data/news.json.
 
 Usage:
   python scripts/update.py
@@ -47,7 +48,8 @@ def main():
         ("Harvesting Market Data (Yahoo Finance)", ["scripts/harvest_market.py"]),
         ("Harvesting Industry Reports (CTIA / Chinatungsten)", ["scripts/harvest_ctia.py", "--since", "2025-01-01"]),
         ("Compiling Observations Database", ["scripts/build_observations.py"]),
-        ("Solving Pricing Models Engine (M0-M5)", ["scripts/models.py"]),
+        ("Calibrating Supply-Demand Balance (M5)", ["scripts/supply_demand_model.py"]),
+        ("Solving V4 Pricing Models Engine (M0-M9)", ["scripts/models.py"]),
         ("Curating Industry News & Events Feed", ["scripts/extract_news.py"]),
     ]
     
