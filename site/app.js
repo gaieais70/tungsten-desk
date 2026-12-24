@@ -1000,6 +1000,13 @@ function renderForwardCurve() {
     { id: 'fwd_cn', name: 'China Landed Export Parity Forward', color: C.china, width: 2.0, data: cnFwd, dash: [5, 4] }
   ];
 
+  const trades = (MODELS.futures || {}).trades || [];
+  if (trades.length) {
+    const pts = trades.map(t => [t.contract + '-15', t.price * scale]).sort((a, b) => a[0] < b[0] ? -1 : 1);
+    // Single-point line: markers only, so a handful of trades is not drawn as a curve
+    fwdSeries.push({ id: 'fwd_cme', name: 'CME Futures Trades (TUG)', color: C.forward, width: 0.1, data: [pts[0]], markers: pts });
+  }
+
   FORWARD_CHART = makeChart($('#forwardCurveChart'), {
     series: fwdSeries,
     bands: [
@@ -1047,6 +1054,36 @@ function renderForwardCurve() {
       </tr>
     `;
   }).join('');
+}
+
+function renderFutures() {
+  const trades = (MODELS.futures || {}).trades || [];
+  const month = c => new Date(c + '-15').toLocaleString('en-US', { month: 'short', year: 'numeric' });
+  const signed = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+
+  $('#futuresTable tbody').innerHTML = trades.map(t => {
+    const a = t.at_trade;
+    const l = t.latest;
+    return `
+      <tr>
+        <td>${t.trade_date}</td>
+        <td><span class="chip chip-verified" style="font-size:11px">${month(t.contract)}</span></td>
+        <td>${t.lots}</td>
+        <td style="font-weight:700;color:${C.forward}">${px(t.price)}</td>
+        <td style="font-weight:700;color:var(--c-obs)">${a ? `${px(a.forecast)} <span class="dim" style="font-size:10px">(${a.published})</span>` : '—'}</td>
+        <td class="${a && a.error_pct < 0 ? 'neg' : 'pos'}">${a ? signed(a.error_pct) : '—'}</td>
+        <td>${a ? `${px(a.lo)} – ${px(a.hi)} <span class="dim" style="font-size:10px">(${a.inside_band ? 'inside' : 'outside'})</span>` : '—'}</td>
+        <td>${l ? `${px(l.forecast)} <span class="dim" style="font-size:10px">(${signed(l.error_pct)})</span>` : '—'}</td>
+        <td>${t.month_avg_spot ? px(t.month_avg_spot) : 'Not finished'}</td>
+        <td><a href="${t.url}" target="_blank" rel="noopener">${t.source.split(' / ')[0]}</a></td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="10">No reported trades yet</td></tr>';
+
+  const lots = trades.reduce((n, t) => n + t.lots, 0);
+  $('#futuresNote').textContent = `${trades.length} reported trades, ${lots} lots in total (1 lot = 88.5 mtu, about 1 t APT). `
+    + 'A few lots show where two parties agreed, not a settled market view. These are reported trades, not daily settlements. '
+    + 'The spot average uses our own Rotterdam quotes as a stand-in for the official Fastmarkets settlement.';
 }
 
 function renderSupplyDemand() {
@@ -1684,7 +1721,7 @@ function renderMethodology() {
       .filter(t => ['Spot', '1M', '2M', '3M', '6M', '9M', '12M', '24M'].includes(t.tenor))
       .map(t => `<b>${t.tenor}</b> (${t.date})`)
       .join(', ');
-    $('#forwardCurveNote').innerHTML = `Term structure calibrated across tenors: ${tenorStr}. Shaded region represents the 80% econometric confidence interval.`;
+    $('#forwardCurveNote').innerHTML = `Term structure calibrated across tenors: ${tenorStr}. Shaded region represents the 80% model interval. Blue dots are reported CME futures trades, placed mid-month in their contract month.`;
   }
 
   const models = [
@@ -1898,6 +1935,7 @@ function initUnitToggle() {
       renderRowCompositePanel();
       renderStreamTable();
       renderForwardCurve();
+      renderFutures();
       renderSupplyDemand();
       renderEquityModel();
       renderAuditCards();
@@ -1949,6 +1987,7 @@ async function boot() {
 
     // Render Tab 2: Forecast & Forward Curve
     renderForwardCurve();
+    renderFutures();
     renderSupplyDemand();
 
     // Render Tab 3: Factor & Equity Models

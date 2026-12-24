@@ -6,8 +6,9 @@ Runs the complete refresh sequence in a single command:
   3. build_observations.py: Ingests verified price quotes into data/observations.csv.
   4. supply_demand_model.py: Calibrates M5 structural 2025-2035 supply-demand balance into data/supply_demand_output.json.
   5. models.py: Recomputes V4 models (M0-M9), 10-lens ROW composite, forward curve, and generates site/data/models_output.json.
-  6. extract_news.py: Curates the latest news feed into site/data/news.json.
-  7. validate.py: Fails the run if the outputs are stale, incomplete or implausible.
+  6. futures.py: Records this forecast and compares it with reported CME tungsten futures trades.
+  7. extract_news.py: Curates the latest news feed into site/data/news.json.
+  8. validate.py: Fails the run if the outputs are stale, incomplete or implausible.
 
 Usage:
   python scripts/update.py
@@ -51,6 +52,7 @@ def main():
         ("Compiling Observations Database", ["scripts/build_observations.py"]),
         ("Calibrating Supply-Demand Balance (M5)", ["scripts/supply_demand_model.py"]),
         ("Solving V4 Pricing Models Engine (M0-M9)", ["scripts/models.py"]),
+        ("Comparing Forecast with CME Futures", ["scripts/futures.py"]),
         ("Curating Industry News & Events Feed", ["scripts/extract_news.py"]),
         ("Validating Outputs", ["scripts/validate.py"]),
     ]

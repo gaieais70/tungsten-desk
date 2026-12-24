@@ -14,7 +14,9 @@ Tungsten Desk is a research dashboard that tries to see through that split. It c
 
 **3. Where it may go.** A forward view out to 24 months, shaped by the US defence procurement ban on Chinese tungsten from January 2027, new Western mine supply, and a supply and demand balance to 2035.
 
-**4. How unusual this is.** Prices since 1900, set against the wars that have repeatedly driven tungsten demand.
+**4. Whether it was right.** CME tungsten futures began trading in December 2026. Every reported trade is compared with the forecast published before it, and those past forecasts are kept unedited.
+
+**5. How unusual this is.** Prices since 1900, set against the wars that have repeatedly driven tungsten demand.
 
 ## How the estimate is built
 
@@ -39,7 +41,7 @@ M6 is the ROW price itself. The dashboard's Methodology tab has the equations an
 
 - **The ROW price is an opinion, not a quote.** Nobody has offered to trade at it. The weights are judgement calls, not something the data determined.
 - **The models are not ten independent votes.** Several share inputs, so agreement between them is weaker evidence than it looks.
-- **The history is short.** The models are fitted to data from 2025 onward, a single extreme episode. Good fit there says little about how they would do in a calmer market, and the forecasts have not been tested out of sample.
+- **The history is short.** The models are fitted to data from 2025 onward, a single extreme episode. Good fit there says little about how they would do in a calmer market, and the forecasts have barely been tested: the first futures trades came in well above them.
 - **Bands show model uncertainty only.** They do not cover a policy change, which is the largest risk in this market.
 - **The direction and the gaps matter more than the decimals.** Watch whether Rotterdam and China are converging, and which models disagree with spot.
 

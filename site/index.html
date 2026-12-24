@@ -180,13 +180,12 @@
   <section class="forecast-banner">
     <div class="fb-badge">CME FUTURES BRIDGE</div>
     <div class="fb-content">
-      <h3>Forward Curve Price Discovery Without an Active Futures Exchange</h3>
+      <h3>A Model Forward Curve, Checked Against a New Futures Market</h3>
       <p>
-        On <b>October 20, 2026</b>, CME Group announced plans to introduce the world's first cash-settled <b>Tungsten APT Futures contract</b>
-        indexed against Fastmarkets' Rotterdam/Baltimore benchmark. In the absence of live exchange-traded forward pricing,
-        Tungsten Desk constructs a <b>Synthetic Term Structure (Spot to 24M)</b>. The model couples 4-week econometric leading indicator
-        impulses (Ferrotungsten, Chinese Concentrates, and Pure-Play Equities) with Ornstein-Uhlenbeck mean-reverting convergence to the
-        <b>M5 Stock-to-Use Structural Equilibrium</b>.
+        CME's cash-settled <b>Tungsten APT futures (TUG)</b> first traded on <b>December 6, 2026</b>, settling on Fastmarkets' Rotterdam/Baltimore
+        assessment. Reported trades are still too few to form a market curve, so Tungsten Desk builds its own <b>Synthetic Term Structure
+        (Spot to 24M)</b>, combining 4-week leading indicators (Ferrotungsten, Chinese Concentrates and Pure-Play Equities) with convergence to the
+        <b>M5 Stock-to-Use Structural Equilibrium</b>, and scores it against each trade below.
       </p>
     </div>
   </section>
@@ -202,11 +201,38 @@
     </div>
     <div class="chart-box big"><canvas id="forwardCurveChart"></canvas></div>
     <div class="panel-note" id="forwardCurveNote">
-      Term structure calibrated across tenors: <b>Spot</b> (2026-11-19), <b>1M</b> (2026-12-19), <b>2M</b> (2027-01-18, Jan 1 DFARS ban window),
-      <b>3M</b> (2027-02-18), <b>6M</b> (2027-05-20, Sangdong Phase I commercial deliveries),
-      <b>9M</b> (2027-08-19), <b>12M</b> (2027-11-19), and <b>24M</b> (2028-11-18).
-      Shaded region represents the 80% econometric confidence interval.
+      Shaded region is the 80% model interval. Blue dots are reported CME futures trades, placed mid-month in their contract month.
     </div>
+  </section>
+
+  <!-- FORECAST VS CME FUTURES -->
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Our Forecast vs CME Tungsten Futures</h2>
+        <div class="dim">Each reported trade against the Rotterdam forecast we had already published, averaged over the contract month</div>
+      </div>
+    </div>
+    <div class="scrollwrap">
+      <table class="data-table" id="futuresTable">
+        <thead>
+          <tr>
+            <th>TRADED</th>
+            <th>CONTRACT</th>
+            <th>LOTS</th>
+            <th>FUTURES PRICE</th>
+            <th>OUR FORECAST BEFORE TRADE</th>
+            <th>DIFFERENCE</th>
+            <th>80% BAND</th>
+            <th>OUR LATEST FORECAST</th>
+            <th>CONTRACT-MONTH SPOT AVG</th>
+            <th>SOURCE</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="table-note" id="futuresNote"></div>
   </section>
 
   <!-- TERM STRUCTURE TABLE -->

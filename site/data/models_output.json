@@ -1,17 +1,17 @@
 {
- "generated_utc": "2026-12-24 04:38 UTC",
+ "generated_utc": "2026-12-24 08:13 UTC",
  "mtu_to_t_apt": 88.5,
  "data_quality": {
-  "observations": 1913,
-  "source_reports": 423,
+  "observations": 1915,
+  "source_reports": 424,
   "reversals": 0,
   "last_print": {
    "apt_cn_rmb_t": "2026-12-22",
    "apt_eu_usd_mtu": "2026-12-20",
    "conc65_cn_rmb_t": "2026-12-22",
-   "few_cn_rmb_t": "2026-12-22",
+   "few_cn_rmb_t": "2026-12-24",
    "few_eu_usd_kg": "2026-12-20",
-   "powder_cn_rmb_t": "2026-12-22"
+   "powder_cn_rmb_t": "2026-12-24"
   }
  },
  "latest": {
@@ -205,7 +205,7 @@
   },
   "usdcny": {
    "date": "2026-12-24",
-   "value": 6.6817
+   "value": 6.6801
   }
  },
  "series": {
@@ -172619,7 +172619,7 @@
   },
   "data_hygiene_audit": {
    "issue": "Initial regex scraping of CTIA articles matched retrospective monthly/quarterly average articles (\"Average Price from January to August\"), low-grade 17% tungsten slime auction quotes, and \"ferrotungsten powder\" substrings, causing false single-day spikes.",
-   "fix": "Filtered strictly to 423 daily market analysis reports, stripped lookback/threshold clauses, added negative lookbehinds for ferrotungsten/carbide powder, and parsed multi-product \"respectively\" clauses across all 6 physical streams (1,913 observations, 0 single-print reversals above 15%)."
+   "fix": "Filtered strictly to 424 daily market analysis reports, stripped lookback/threshold clauses, added negative lookbehinds for ferrotungsten/carbide powder, and parsed multi-product \"respectively\" clauses across all 6 physical streams (1,915 observations, 0 single-print reversals above 15%)."
   }
  },
  "correlation_matrix": {
@@ -172950,7 +172950,7 @@
   }
  },
  "supply_demand": {
-  "generated_utc": "2026-12-24 04:38 UTC",
+  "generated_utc": "2026-12-24 08:13 UTC",
   "model_name": "M5 \u2014 supply-demand equilibrium (stock-to-use balance)",
   "sources": [
    {
@@ -174186,5 +174186,59 @@
    "source": "YTD avg observed APT (M0, Jan-Aug 2026) $2,272/mtu x126.11",
    "note": "ESTIMATED partial year"
   }
- ]
+ ],
+ "futures": {
+  "trades": [
+   {
+    "trade_date": "2026-12-06",
+    "contract": "2027-03",
+    "price": 2715.0,
+    "lots": 2,
+    "source": "CTIA / Chinatungsten Online",
+    "url": "https://www.ctia.com.cn/en/news/54582.html",
+    "at_trade": {
+     "published": "2026-11-20",
+     "forecast": 2167.0,
+     "lo": 1781.5,
+     "hi": 2636.1,
+     "error_pct": -20.2,
+     "inside_band": false
+    },
+    "latest": {
+     "published": "2026-12-24",
+     "forecast": 2300.4,
+     "lo": 1933.6,
+     "hi": 2736.8,
+     "error_pct": -15.3,
+     "inside_band": true
+    },
+    "month_avg_spot": null
+   },
+   {
+    "trade_date": "2026-12-08",
+    "contract": "2027-02",
+    "price": 2675.0,
+    "lots": 2,
+    "source": "CTIA / Chinatungsten Online",
+    "url": "https://www.ctia.com.cn/en/news/54582.html",
+    "at_trade": {
+     "published": "2026-11-20",
+     "forecast": 2288.6,
+     "lo": 1918.7,
+     "hi": 2729.9,
+     "error_pct": -14.4,
+     "inside_band": true
+    },
+    "latest": {
+     "published": "2026-12-24",
+     "forecast": 2441.4,
+     "lo": 2102.1,
+     "hi": 2835.7,
+     "error_pct": -8.7,
+     "inside_band": true
+    },
+    "month_avg_spot": null
+   }
+  ]
+ }
 }
