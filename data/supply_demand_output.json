@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-11-20 05:02 UTC",
+ "generated_utc": "2026-12-24 04:38 UTC",
  "model_name": "M5 \u2014 supply-demand equilibrium (stock-to-use balance)",
  "sources": [
   {
-   "name": "Almonty Industries investor presentation, July 2026 (C:\\Users\\Josh\\Downloads\\true.txt)",
+   "name": "Almonty Industries investor presentation, July 2026",
    "key_figures": "~85,000 t global primary production 2025 (USGS MCS Apr 2026); deficits ~5,570 t (2025) / ~2,330 t (2026) (Sangdong NI 43-101); demand CAGR 2.0% 2025-2050 (Merchant Research & Consulting); China ~79% of production; end-use: transport 26%, mining/construction 26%, industrial 14%, chemical/petrochem 10%, consumer durables 9%, DEFENSE 8%, energy 6%, medical 1% (ITIA 2021); APT $3,139.50/mtu 24-Jul-2026 (Fastmarkets); Sangdong I 2,300 t (230,000 MTU) / Phase II +2,300 t by 2027 (640kt->1.2Mt); Panasqueira L4 -> 1,240 t; Gentung (MT) small, ~2029+; C1 US$126.8/MTU; export controls 4-Feb-2025; DoW ban on China/Russia/NK tungsten from 1-Jan-2027."
   },
   {
@@ -11,15 +11,15 @@
    "key_figures": "~85,000 t primary production 2025; China ~79-80% of global production."
   },
   {
-   "name": "D:\\tungsten-dashboard\\data\\usgs_tungsten_history.json",
+   "name": "data/usgs_tungsten_history.json",
    "key_figures": "1900-2017 unit value (US$/t) + apparent consumption; 2012-2017 $25.0k-$56.7k/t -> ~$282-$642/mtu sanity band for the long-run balance curve."
   },
   {
-   "name": "D:\\tungsten-dashboard\\scripts\\models.py (project M0 anchor chain)",
+   "name": "scripts/models.py (project M0 anchor chain)",
    "key_figures": "Verified anchors: $330/mtu open-2025 (ISBP/Dornhofer); $1,737/mtu 17-Feb-2026; >$3,000/mtu 17-Jul-2026; used for premium calibration."
   },
   {
-   "name": "D:\\tungsten-dashboard\\data\\almonty_posts.json (Almonty newsletters)",
+   "name": "Almonty newsletters",
    "key_figures": "Context: price discovery is \"broken\" after ~30 yrs of China-administered pricing; Dornhofer China-West market split commentary; next squeeze narrative."
   }
  ],
