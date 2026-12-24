@@ -6,14 +6,15 @@ price reports ("Ammonium Paratungstate (APT) Prices Test RMB 500,000/ton",
 "Tungsten Concentrate Back to RMB 300,000/standard ton", etc.).
 
 Optimized for fast incremental refresh:
-  Paginates latest posts in reverse chronological order and stops as soon as
-  it hits previously cached posts, completing in 2-3 seconds.
+  Paginates latest posts in reverse chronological order and stops once it
+  overlaps the newest cached post by a week, however long ago that was.
 """
 import argparse
 import html
 import json
 import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,8 +23,9 @@ RAW.mkdir(parents=True, exist_ok=True)
 
 from common import log, http_json
 
-BASE = 'http://www.ctia.com.cn/en/wp-json/wp/v2/posts'
+BASE = 'https://www.ctia.com.cn/en/wp-json/wp/v2/posts'
 CACHE = RAW / 'ctia_posts.jsonl'
+OVERLAP_DAYS = 7
 
 TITLE_RE = re.compile(
     r'(tungsten|APT|ammonium paratungstate|scheelite|wolframite|ferro-?tungsten|carbide|'
@@ -49,23 +51,31 @@ def load_cache():
                     pass
     return out
 
-def fetch_posts(max_pages=5):
+def fetch_posts(max_pages=60, since=None):
+    """Page backwards until we overlap what is already cached.
+
+    Returns True on success. Nothing is saved if a page fails before the overlap is
+    reached: a partial save would move the newest cached date forward and hide the
+    hole from every later run.
+    """
     cache = load_cache()
+    newest = max((p['date'] for p in cache.values()), default='2025-01-01')
+    # A few days of overlap catches posts that were published late or back-dated.
+    stop = since or (date.fromisoformat(newest) - timedelta(days=OVERLAP_DAYS)).isoformat()
     new_count = 0
-    consecutive_cached_pages = 0
-    
+    reached = False
+
     for page in range(1, max_pages + 1):
         url = f'{BASE}?per_page=50&page={page}&_fields=id,date,title,link,content'
         try:
-            posts = http_json(url, tries=3, timeout=25, backoff=2.0)
+            posts = http_json(url, tries=4, timeout=30, backoff=3.0)
         except Exception as e:
-            log(f'ctia: page {page} fetch failed: {str(e)[:80]}', 'WARN')
-            break
-            
-        if not posts or not isinstance(posts, list):
-            break
-            
-        page_new = 0
+            log(f'ctia: page {page} fetch failed: {str(e)[:80]}', 'ERROR')
+            return False
+        if not isinstance(posts, list) or not posts:
+            log(f'ctia: page {page} returned no posts', 'ERROR')
+            return False
+
         for p in posts:
             pid = p['id']
             if pid in cache:
@@ -80,31 +90,30 @@ def fetch_posts(max_pages=5):
                 'link': p['link'],
                 'text': clean(p['content']['rendered'])
             }
-            page_new += 1
             new_count += 1
-            
-        if page_new == 0 and len(cache) > 50:
-            consecutive_cached_pages += 1
-            if consecutive_cached_pages >= 2:
-                # Up to date
-                break
-        else:
-            consecutive_cached_pages = 0
 
-    with open(CACHE, 'w', encoding='utf-8') as f:
+        if min(p['date'][:10] for p in posts) < stop:
+            reached = True
+            break
+
+    if not reached:
+        log(f'ctia: did not reach {stop} within {max_pages} pages; raise --pages', 'ERROR')
+        return False
+
+    tmp = CACHE.with_suffix('.tmp')
+    with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
         for p in sorted(cache.values(), key=lambda x: x['date']):
             f.write(json.dumps(p, ensure_ascii=False) + '\n')
-            
-    log(f'ctia: {len(cache)} cached posts ({new_count} new fetched)')
-    return cache
+    tmp.replace(CACHE)
+    log(f'ctia: {len(cache)} cached posts ({new_count} new, {page} page(s) read)')
+    return True
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--pages', type=int, default=3)
-    ap.add_argument('--since', default='2025-01-01')
+    ap.add_argument('--pages', type=int, default=60, help='safety limit on pages read')
+    ap.add_argument('--since', help='re-read back to this date (YYYY-MM-DD) instead of the newest cached post')
     a = ap.parse_args()
-    fetch_posts(max_pages=a.pages)
-    return 0
+    return 0 if fetch_posts(max_pages=a.pages, since=a.since) else 1
 
 if __name__ == '__main__':
     sys.exit(main())

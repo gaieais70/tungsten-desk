@@ -202,6 +202,7 @@ h1, h2, h3, .regime-title, .q-title {
 .u-btn:hover { color: var(--txt); }
 .u-btn.active { background: var(--c-obs); color: #faf5e8; font-weight: 700; }
 .gen-stamp { font: 10px var(--mono); color: var(--dim2); white-space: nowrap; }
+.gen-stamp.stale { color: #b91c1c; font-weight: 700; }
 
 /* ===== TAB PANELS ===== */
 .tab-panel { display: none; padding: 22px 28px; max-width: 1680px; margin: 0 auto; }

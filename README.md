@@ -36,10 +36,14 @@ Runs the automated 5-step institutional pipeline:
 5. `scripts/models.py` — Computes V4 models (M0–M9), 10-lens ROW composite, forward term structure, and writes `data/models_output.json` & `site/data/models_output.json`.
 6. `scripts/extract_news.py` — Synthesizes regulatory filings, Almonty dispatches, and news wire dispatches.
 
+The last step, `scripts/validate.py`, exits non-zero if the outputs are stale, incomplete or implausible. Do not publish a refresh that fails it. Needs `pip install -r requirements.txt`.
+
+Prices entered by hand with `scripts/add_price.py` are stored in `data/manual_prices.csv` and survive rebuilds.
+
 ### Option C — Direct Static HTTP Server
 
 ```bash
-cd D:\tungsten-dashboard\site
+cd site
 python -m http.server 8787
 # open http://localhost:8787 in your browser
 ```
@@ -82,7 +86,7 @@ Synthesizes 1,769 verified physical observations across six distinct market stre
 - **Export Fragmentation Wedge**: Measures the quote dislocation: $\text{Wedge} = (P_{obs} / P_{export} - 1) \cdot 100\% = \mathbf{+178.76\%}$, reflecting China's 4-Feb-2025 dual-use export control regime.
 
 ### M2 — Pure-Play Tungsten Equity Valuation & Lead Model (12 Constituents, Duan Smearing)
-- **12-Constituent Universe**: Western Producers & Developers 53% (`EQR.AX` 13%, `GMET.L` 10%, `ALM` 10%, `TUN.L` 7%, `FWZ.V` 7%, `TGN.AX` 4%, `G6M.AX` Dolphin Mine 3%), Chinese Integrated Majors 38% (`002378.SZ` Zhangyuan 17%, `600549.SS` Xiamen 12%, `000657.SZ` CTHT 8%), Downstream Hardmetal Tooling 9% (`KMT` 5%, `SAND.ST` 4%). Weights sum to exactly $1.00$.
+- **12-Constituent Universe**: Western Producers & Developers 53% (`EQR.AX` 13%, `GMET.L` 10%, `ALM` 10%, `TUN.L` 7%, `FWZ.TO` 7%, `TGN.AX` 4%, `G6M.AX` Dolphin Mine 3%), Chinese Integrated Majors 38% (`002378.SZ` Zhangyuan 17%, `600549.SS` Xiamen 12%, `000657.SZ` CTHT 8%), Downstream Hardmetal Tooling 9% (`KMT` 5%, `SAND.ST` 4%). Weights sum to exactly $1.00$.
 - **Country-Specific FX Sensitivities**: Accounts for local currency translation dynamics (AUD 0.85, GBP 0.78, CAD 0.45, SEK 1.05).
 - **Lead Correlation & Fit**: Clean USD log-return index leads European APT spot by 21 trading days (4 weeks) with $r = \mathbf{+0.6015}$, achieving cointegrated level $R^2 = \mathbf{0.9182}$.
 - **Duan (1983) Smearing Correction**: Corrects for Jensen's inequality deflation in log-linear retransformation ($\text{Factor} = 1.0324$), nowcasting **`$1,516.98/mtu`**.
@@ -132,7 +136,9 @@ P_{\text{ROW}}(t) = \; & 0.16 \cdot M0_{\text{APT}} + 0.14 \cdot M4_{\text{West}
 & + 0.10 \cdot M2_{\text{Eq}} + 0.08 \cdot M9_{\text{Down}} + 0.06 \cdot M7_{\text{Inc}} + 0.06 \cdot M5_{\text{Bal}} + 0.06 \cdot M1_{\text{Exp}}
 \end{aligned}$$
 
-### Current Benchmark Summary (as of November 19, 2026)
+### Benchmark Snapshot (November 19, 2026)
+
+A dated example. The dashboard and `site/data/models_output.json` carry the current figures.
 
 | Metric | $/mtu WO₃ Basis | $/t APT Basis (88.5% WO₃) |
 |---|---|---|
@@ -165,7 +171,6 @@ Constructed using a smooth $C^1$ cubic Hermite spline enforcing monotonicity and
 To rebuild the entire database and re-run all models:
 
 ```bash
-cd D:\tungsten-dashboard
 python scripts/build_observations.py   # rebuild clean 6-stream physical observations DB (1,769 rows)
 python scripts/supply_demand_model.py  # M5 supply-demand structural balance (2025-2035)
 python scripts/models.py               # recompute V4 models M0-M9 & regenerate JSON outputs

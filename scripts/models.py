@@ -36,7 +36,7 @@ MODELS (M0–M9):
       - Eliminates arithmetic volatility drag via USD-normalized log-return portfolio indexing.
       - Uses all 12 verified pure-play tungsten producers, developers, and downstream
         tooling majors across 3 sub-baskets (all 12 constituents positively weighted, sum = 1.00):
-          (a) Western Producers & Developers: EQR.AX, GMET.L, TUN.L, ALM, FWZ.V, TGN.AX, G6M.AX
+          (a) Western Producers & Developers: EQR.AX, GMET.L, TUN.L, ALM, FWZ.TO, TGN.AX, G6M.AX
           (b) Chinese Integrated Majors: 002378.SZ (Zhangyuan), 600549.SS (Xiamen), 000657.SZ (CTHT)
           (c) Downstream Hardmetal Tooling Majors: KMT (Kennametal), SAND.ST (Sandvik)
       - Empirically leads European APT by 21 trading days (4 weeks) with r = +0.6135.
@@ -191,7 +191,7 @@ TUN_L = sym_to_series('TUN.L')
 EQR = sym_to_series('EQR.AX')
 TGN = sym_to_series('TGN.AX')
 G6M = sym_to_series('G6M.AX')
-FWZ = sym_to_series('FWZ.V')
+FWZ = sym_to_series('FWZ.TO')
 XIAMEN = sym_to_series('600549.SS')
 ZHANGYUAN = sym_to_series('002378.SZ')
 CTHT = sym_to_series('000657.SZ')
@@ -320,7 +320,7 @@ eq_panel_native = pd.DataFrame({
     'GMET.L': align_ffill(GMET_L),
     'TUN.L': align_ffill(TUN_L),
     'ALM': align_ffill(ALM),
-    'FWZ.V': align_ffill(FWZ),
+    'FWZ.TO': align_ffill(FWZ),
     'TGN.AX': align_ffill(TGN),
     'G6M.AX': align_ffill(G6M),
     'KMT': align_ffill(KMT),
@@ -336,7 +336,7 @@ eq_panel = pd.DataFrame({
     'GMET.L': eq_panel_native['GMET.L'] * gbp_fx_d,
     'TUN.L': eq_panel_native['TUN.L'] * gbp_fx_d,
     'ALM': eq_panel_native['ALM'],
-    'FWZ.V': eq_panel_native['FWZ.V'] * cad_fx_d,
+    'FWZ.TO': eq_panel_native['FWZ.TO'] * cad_fx_d,
     'TGN.AX': eq_panel_native['TGN.AX'] * aud_fx_d,
     'G6M.AX': eq_panel_native['G6M.AX'] * aud_fx_d,
     'KMT': eq_panel_native['KMT'],
@@ -349,7 +349,7 @@ eq_cn_index = log_return_index(
     weights=[0.45, 0.35, 0.20]
 )
 eq_west_index = log_return_index(
-    eq_panel[['EQR.AX', 'GMET.L', 'TUN.L', 'ALM', 'FWZ.V', 'TGN.AX', 'G6M.AX']],
+    eq_panel[['EQR.AX', 'GMET.L', 'TUN.L', 'ALM', 'FWZ.TO', 'TGN.AX', 'G6M.AX']],
     weights=[0.23, 0.19, 0.13, 0.17, 0.13, 0.08, 0.07]
 )
 eq_tool_index = log_return_index(
@@ -357,7 +357,7 @@ eq_tool_index = log_return_index(
     weights=[0.55, 0.45]
 )
 tungsten_eq_index = log_return_index(
-    eq_panel[['002378.SZ', '600549.SS', '000657.SZ', 'EQR.AX', 'GMET.L', 'TUN.L', 'ALM', 'FWZ.V', 'TGN.AX', 'G6M.AX', 'KMT', 'SAND.ST']],
+    eq_panel[['002378.SZ', '600549.SS', '000657.SZ', 'EQR.AX', 'GMET.L', 'TUN.L', 'ALM', 'FWZ.TO', 'TGN.AX', 'G6M.AX', 'KMT', 'SAND.ST']],
     weights=[0.17, 0.12, 0.08, 0.13, 0.10, 0.07, 0.10, 0.07, 0.04, 0.03, 0.05, 0.04]
 )
 
@@ -425,7 +425,7 @@ EQUITY_META = [
     ('GMET.L', 'Guardian Metal Resources (Pilot Mountain)', 'Western Developer', 0.10),
     ('TUN.L', 'Tungsten West (Hemerdon)', 'Western Developer', 0.07),
     ('ALM', 'Almonty Industries (Sangdong / Panasqueira)', 'Western Producer', 0.10),
-    ('FWZ.V', 'Fireweed Metals (Mactung)', 'Western Developer', 0.07),
+    ('FWZ.TO', 'Fireweed Metals (Mactung)', 'Western Developer', 0.07),
     ('TGN.AX', 'Tungsten Mining NL (Mt Mulgine)', 'Western Developer', 0.04),
     ('G6M.AX', 'Group 6 Metals (Dolphin Mine)', 'Western Producer', 0.03),
     ('KMT', 'Kennametal Inc.', 'Downstream Tooling', 0.05),
@@ -940,13 +940,30 @@ for cid, cname, mtag, w, s, rationale in ROW_WEIGHTS:
 # --------------------------------------------------------------------------
 # 7C. Synthetic Forward Curve (Spot, 1M, 2M, 3M, 6M, 9M, 12M, 24M)
 # --------------------------------------------------------------------------
+# The US procurement ban takes effect 2027-01-01. Its restocking hump is pinned to the
+# calendar so it stays in Q1 2027 instead of sliding forward with every refresh.
+DFARS_PEAK = pd.Timestamp('2027-01-15')
+dfars_tau = (DFARS_PEAK - end_date).days / 365.0
+
+
+def calendar_driver(days):
+    d = end_date + pd.Timedelta(days=days)
+    if d < pd.Timestamp('2027-01-01'):
+        return 'Pre-DoW Ban Restocking & Quota Tightening Window'
+    if d < pd.Timestamp('2027-04-01'):
+        return 'Q1 2027 US DoW Procurement Ban Effective + Lunar New Year Smelter Maintenance'
+    if d < pd.Timestamp('2027-07-01'):
+        return 'H1 2027 Sangdong Phase I Commercial Ramp & Arbitrage Compression'
+    return 'Western Supply Integration vs Defense Stockpiling'
+
+
 HORIZONS = [
     ('Spot', 0, 'Current Observed / Nowcast'),
     ('1M', 30, '4-Week Lead Indicator Impulse (FeW + Equities + Concentrate)'),
-    ('2M', 60, 'Pre-DoW Ban Restocking & Quota Tightening Window'),
-    ('3M', 91, 'Q1 2027 US DoW Procurement Ban Effective + Lunar New Year Smelter Maintenance'),
-    ('6M', 182, 'H1 2027 Sangdong Phase I Commercial Ramp & Arbitrage Compression'),
-    ('9M', 273, 'Q3 2027 Western Supply Integration vs Defense Stockpiling'),
+    ('2M', 60, calendar_driver(60)),
+    ('3M', 91, calendar_driver(91)),
+    ('6M', 182, calendar_driver(182)),
+    ('9M', 273, calendar_driver(273)),
     ('12M', 365, '1-Year Forward Equilibrium (Aligned with M5 2027 Stock-to-Use Balance)'),
     ('24M', 730, '2-Year Forward Equilibrium (Sangdong Phase II + Mt Carbine Ramp)'),
 ]
@@ -981,7 +998,7 @@ def smooth_fwd_eval(s0, t12, t24, days, kappa=2.2):
         tr = 0.0
     else:
         tr_lead = lead_impulse_pct * np.exp(-tau / 0.10) * (tau / (tau + 0.05))
-        tr_dfars = 0.045 * np.exp(-((tau - 0.22) / 0.12) ** 2) * (tau / (tau + 0.03))
+        tr_dfars = 0.045 * np.exp(-((tau - dfars_tau) / 0.12) ** 2) * (tau / (tau + 0.03))
         tr = tr_lead + tr_dfars
     return base * (1.0 + tr)
 
@@ -1132,6 +1149,13 @@ rolling_corr_eq_apt = w_ret_d['apt'].rolling(90).corr(w_ret_d['eq']).dropna()
 # --------------------------------------------------------------------------
 # 9. Model Audit Summary (Explaining Why Legacy Models Failed & How Fixed)
 # --------------------------------------------------------------------------
+n_reports = int(obs_df.loc[obs_df['url'].str.contains(r'ctia\.com\.cn/en/\w+/\d+', na=False), 'url'].nunique())
+# A "reversal" is a >15% move undone by an opposite >15% move on the next print
+n_reversals = 0
+for _s in (eu_apt_raw, eu_few_raw, cn_apt_raw, cn_conc_raw, cn_pwd_raw, cn_few_raw):
+    _r = np.log(_s).diff().dropna().values
+    n_reversals += int(np.sum((np.abs(_r[:-1]) > 0.15) & (np.abs(_r[1:]) > 0.15) & (_r[:-1] * _r[1:] < 0)))
+
 MODEL_AUDIT = {
     'm2_equity_audit': {
         'legacy_flaws': [
@@ -1140,7 +1164,7 @@ MODEL_AUDIT = {
             'Ad-Hoc Functional Form & Retransformation Bias: Mapped index gains through an arbitrary curve without econometric calibration or Duan smearing, understating conditional mean by ~2% via Jensen\'s inequality.'
         ],
         'v4_fixes': [
-            'Verified Pure-Play Universe (All 12 Stocks Weighted & USD-Normalized): Chinese Producers (002378.SZ Zhangyuan 17%, 600549.SS Xiamen 12%, 000657.SZ CTHT 8%), Western Producers/Developers (EQR.AX 13%, GMET.L 10%, ALM 10%, TUN.L 7%, FWZ.V 7%, TGN.AX 4%, G6M.AX 3%), and Downstream Tooling Majors (KMT 5%, SAND.ST 4%).',
+            'Verified Pure-Play Universe (All 12 Stocks Weighted & USD-Normalized): Chinese Producers (002378.SZ Zhangyuan 17%, 600549.SS Xiamen 12%, 000657.SZ CTHT 8%), Western Producers/Developers (EQR.AX 13%, GMET.L 10%, ALM 10%, TUN.L 7%, FWZ.TO 7%, TGN.AX 4%, G6M.AX 3%), and Downstream Tooling Majors (KMT 5%, SAND.ST 4%).',
             f'Strong Positive Lead Signal: Clean USD log-return index leads European APT by 21 trading days (4 weeks) with r = +{eq_21d_lead_eu:.4f}.',
             f'Centered Cointegrated Regression with Duan (1983) Smearing: Regresses log(APT) on the 3 log-return sub-baskets with interior economic elasticities, achieving R² = {eq_r2:.4f} and smearing factor {duan_eq:.4f}, nowcasting ${M2.iloc[-1]:,.0f}/mtu.'
         ],
@@ -1158,7 +1182,7 @@ MODEL_AUDIT = {
         'v4_fixes': [
             'Physical Value-Chain & Industrial Factors (Zero Circularity with M0): Replaced generic macro proxies with European Ferrotungsten ($/mtu-eq), China 65% Concentrate ($/mtu), China Tungsten Powder ($/mtu-eq), and Western Hardmetal Tooling/Strategic Metals (KMT + SAND.ST + REMX).',
             f'Econometric Validation: Monthly log-return regression R² improved from -0.428 to +{factor_r2:.4f} (with zero intercept drift), while the centered cointegrated level model achieves R² = {factor_level_r2:.4f} with interior elasticities and Duan smearing ({duan_fac:.4f}).',
-            f'Actionable Valuation Insight: Nowcasts ${M3.iloc[-1]:,.0f}/mtu because European FeW (${few_eu_kg.iloc[-1]:.1f}/kg = ${few_eu_usd_mtu.iloc[-1]:,.0f}/mtu-eq) and Chinese Concentrate/Powder have cooled 50–65% from their March 2026 peaks, signaling that Rotterdam APT ($2,700/mtu) carries a ~${2700 - M3.iloc[-1]:,.0f}/mtu illiquidity/vessel-shortage premium.'
+            f'Actionable Valuation Insight: Nowcasts ${M3.iloc[-1]:,.0f}/mtu because European FeW (${few_eu_kg.iloc[-1]:.1f}/kg = ${few_eu_usd_mtu.iloc[-1]:,.0f}/mtu-eq) and Chinese Concentrate/Powder sit {(1 - few_eu_kg.iloc[-1] / few_eu_kg.max()) * 100:.0f}% and {(1 - cn_conc_rmb.iloc[-1] / cn_conc_rmb.max()) * 100:.0f}% below their peaks, implying Rotterdam APT (${spot_rot:,.0f}/mtu) carries a ${spot_rot - M3.iloc[-1]:+,.0f}/mtu gap to value-chain fair value.'
         ],
         'old_r2': -0.428,
         'new_return_r2': round(factor_r2, 4),
@@ -1172,7 +1196,7 @@ MODEL_AUDIT = {
     },
     'data_hygiene_audit': {
         'issue': 'Initial regex scraping of CTIA articles matched retrospective monthly/quarterly average articles ("Average Price from January to August"), low-grade 17% tungsten slime auction quotes, and "ferrotungsten powder" substrings, causing false single-day spikes.',
-        'fix': f'Filtered strictly to 413 daily market analysis reports, stripped lookback/threshold clauses, added negative lookbehinds for ferrotungsten/carbide powder, and parsed multi-product "respectively" clauses across all 6 physical streams ({len(obs_df):,} verified observations, 0 false single-day reversals across all 6 streams).'
+        'fix': f'Filtered strictly to {n_reports} daily market analysis reports, stripped lookback/threshold clauses, added negative lookbehinds for ferrotungsten/carbide powder, and parsed multi-product "respectively" clauses across all 6 physical streams ({len(obs_df):,} observations, {n_reversals} single-print reversals above 15%).'
     }
 }
 
@@ -1187,6 +1211,12 @@ def s_to_list(s):
 output = {
     'generated_utc': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
     'mtu_to_t_apt': MTU_PER_T_APT,
+    'data_quality': {
+        'observations': len(obs_df),
+        'source_reports': n_reports,
+        'reversals': n_reversals,
+        'last_print': {k: g['date'].max().strftime('%Y-%m-%d') for k, g in obs_df.groupby('stream')},
+    },
     'latest': {
         'row_composite': {'date': ROW_PRICE.index[-1].strftime('%Y-%m-%d'), 'value': round(float(ROW_PRICE.iloc[-1]), 2)},
         'row_composite_t': {'date': ROW_PRICE.index[-1].strftime('%Y-%m-%d'), 'value': round(float(ROW_PRICE.iloc[-1] * MTU_PER_T_APT), 2)},

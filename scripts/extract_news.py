@@ -1,9 +1,11 @@
 """Extract news items from RSS and cached CTIA posts into site/data/news.json."""
 import json
 import re
-from datetime import datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 import xml.etree.ElementTree as ET
+
+from common import http_get, log
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
@@ -163,7 +165,14 @@ if ctia_cache.exists():
             'score': score
         })
 
-# 3. Ingest from XML files if present
+# 3. News wire (optional: a failed fetch falls back to the last saved file, if any)
+try:
+    (DATA / 'news_tungsten.xml').write_bytes(http_get(
+        'https://news.google.com/rss/search?q=tungsten+(price+OR+mine+OR+supply+OR+export)+when:60d&hl=en-US&gl=US&ceid=US:en',
+        tries=2, timeout=20))
+except Exception as e:
+    log(f'news wire unavailable: {str(e)[:80]}', 'WARN')
+
 for fname in ['news_apt.xml', 'news_tungsten.xml', 'news_mtu.xml', 'news_wo3.xml']:
     p = DATA / fname
     if not p.exists(): continue
@@ -175,11 +184,15 @@ for fname in ['news_apt.xml', 'news_tungsten.xml', 'news_mtu.xml', 'news_wo3.xml
             pub = (it.findtext('pubDate') or '').strip()
             k = title.lower()
             if not title or k in seen: continue
+            try:                       # RSS dates are RFC 822; the feed sorts on ISO dates
+                day = parsedate_to_datetime(pub).strftime('%Y-%m-%d')
+            except (TypeError, ValueError):
+                continue
             seen.add(k)
             items.append({
                 'title': title,
-                'source': 'Industry Feed',
-                'date': pub[:16] if pub else '',
+                'source': (it.findtext('source') or 'Industry Feed').strip(),
+                'date': day,
                 'link': link,
                 'tag': 'company',
                 'score': 1
@@ -187,9 +200,8 @@ for fname in ['news_apt.xml', 'news_tungsten.xml', 'news_mtu.xml', 'news_wo3.xml
     except Exception:
         pass
 
-# Sort by (score desc, date desc)
-items.sort(key=lambda x: (-x.get('score', 0), x.get('date', '')), reverse=False)
-items.sort(key=lambda x: x.get('date', ''), reverse=True)
+# Newest first; score breaks ties within a day
+items.sort(key=lambda x: (x.get('date', ''), x.get('score', 0)), reverse=True)
 
 final_list = []
 for it in items[:60]:

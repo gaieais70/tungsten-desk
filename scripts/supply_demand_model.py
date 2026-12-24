@@ -48,11 +48,12 @@ HONESTY
   * Scenario tool — NOT investment advice.
 """
 import json, math, datetime
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA = r'D:\tungsten-dashboard\data'
-OUT = f'{DATA}\\supply_demand_output.json'
+DATA = Path(__file__).resolve().parent.parent / 'data'
+OUT = DATA / 'supply_demand_output.json'
 
 YEARS = list(range(2025, 2036))
 MTU_TO_T_APT = 88.5        # 1 t APT(88.5% WO3) = 88.5 mtu WO3 (deck: 1 t WO3 = 100 MTU)
@@ -251,7 +252,7 @@ def year_price(df, y):
 # ---------------------------------------------------------------------------
 # USGS long-run sanity check
 # ---------------------------------------------------------------------------
-usgs = json.load(open(f'{DATA}\\usgs_tungsten_history.json'))
+usgs = json.load(open(DATA / 'usgs_tungsten_history.json'))
 usgs_df = pd.DataFrame(usgs).set_index('year')
 usgs_1217 = usgs_df.loc[2012:2017, 'unit_value_usd_t']
 USGS_SANITY = {
@@ -284,7 +285,7 @@ def main():
         'generated_utc': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
         'model_name': 'M5 — supply-demand equilibrium (stock-to-use balance)',
         'sources': [
-            {'name': 'Almonty Industries investor presentation, July 2026 (C:\\Users\\Josh\\Downloads\\true.txt)',
+            {'name': 'Almonty Industries investor presentation, July 2026',
              'key_figures': '~85,000 t global primary production 2025 (USGS MCS Apr 2026); deficits '
                             '~5,570 t (2025) / ~2,330 t (2026) (Sangdong NI 43-101); demand CAGR 2.0% '
                             '2025-2050 (Merchant Research & Consulting); China ~79% of production; end-use: '
@@ -296,13 +297,13 @@ def main():
                             'DoW ban on China/Russia/NK tungsten from 1-Jan-2027.'},
             {'name': 'USGS Mineral Commodity Summaries 2026 (via Almonty deck)',
              'key_figures': '~85,000 t primary production 2025; China ~79-80% of global production.'},
-            {'name': 'D:\\tungsten-dashboard\\data\\usgs_tungsten_history.json',
+            {'name': 'data/usgs_tungsten_history.json',
              'key_figures': '1900-2017 unit value (US$/t) + apparent consumption; 2012-2017 $25.0k-$56.7k/t '
                             '-> ~$282-$642/mtu sanity band for the long-run balance curve.'},
-            {'name': 'D:\\tungsten-dashboard\\scripts\\models.py (project M0 anchor chain)',
+            {'name': 'scripts/models.py (project M0 anchor chain)',
              'key_figures': 'Verified anchors: $330/mtu open-2025 (ISBP/Dornhofer); $1,737/mtu 17-Feb-2026; '
                             '>$3,000/mtu 17-Jul-2026; used for premium calibration.'},
-            {'name': 'D:\\tungsten-dashboard\\data\\almonty_posts.json (Almonty newsletters)',
+            {'name': 'Almonty newsletters',
              'key_figures': 'Context: price discovery is "broken" after ~30 yrs of China-administered '
                             'pricing; Dornhofer China-West market split commentary; next squeeze narrative.'},
         ],

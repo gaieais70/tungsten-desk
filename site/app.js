@@ -1056,11 +1056,12 @@ function renderSupplyDemand() {
   const scale = CURRENT_UNIT === 't' ? MTU_PER_T : 1;
   const toPoints = path => (path || []).map(p => [String(p.year) + '-07-01', p.price_mtu * scale]);
 
+  const spot = MODELS.latest.reported_rotterdam;
   const sdSeries = [
     { id: 'sdBase', name: 'Base Scenario (2.0% CAGR)', color: C.kalman, width: 2.2, data: toPoints(sd.scenarios.base && sd.scenarios.base.price_path_mtu) },
     { id: 'sdBull', name: 'Bull Squeeze (3.0% CAGR + Deficit)', color: C.observed, width: 1.8, data: toPoints(sd.scenarios.bull && sd.scenarios.bull.price_path_mtu), dash: [4, 3] },
     { id: 'sdBear', name: 'Bear Normalization (1.0% CAGR)', color: C.china, width: 1.8, data: toPoints(sd.scenarios.bear && sd.scenarios.bear.price_path_mtu), dash: [5, 4] },
-    { id: 'sdObs', name: 'Current Spot Assessment ($2,700/mtu)', color: C.txt, width: 2.4, data: [['2026-07-01', 2700 * scale]], markers: [['2026-07-01', 2700 * scale]] }
+    { id: 'sdObs', name: `Latest Spot Assessment ($${fmt(spot.value)}/mtu)`, color: C.txt, width: 2.4, data: [[spot.date, spot.value * scale]], markers: [[spot.date, spot.value * scale]] }
   ];
 
   const sdChart = makeChart($('#sdChart'), {
@@ -1122,6 +1123,7 @@ function renderSupplyDemand() {
    ============================================================ */
 function renderAuditCards() {
   const audit = MODELS.model_audit || {};
+  const dq = MODELS.data_quality || {};
   const m2 = audit.m2_equity_audit || {};
   const m3 = audit.m3_factor_audit || {};
   const L = MODELS.latest;
@@ -1164,9 +1166,9 @@ function renderAuditCards() {
     <div class="audit-card">
       <h3>DATA HYGIENE & CTIA SCRAPING AUDIT <span class="chip chip-verified">CLEAN</span></h3>
       <div class="audit-stats-row">
-        <div class="astat"><div class="astat-lbl">FALSE REVERSALS</div><div class="astat-val c-kal">0 Jumps</div></div>
-        <div class="astat"><div class="astat-lbl">VERIFIED REPORTS</div><div class="astat-val c-kal">413 Daily</div></div>
-        <div class="astat"><div class="astat-lbl">PHYSICAL STREAMS</div><div class="astat-val c-kal">1,769 Obs</div></div>
+        <div class="astat"><div class="astat-lbl">FALSE REVERSALS</div><div class="astat-val c-kal">${dq.reversals ?? '—'} Jumps</div></div>
+        <div class="astat"><div class="astat-lbl">VERIFIED REPORTS</div><div class="astat-val c-kal">${fmt(dq.source_reports)} Daily</div></div>
+        <div class="astat"><div class="astat-lbl">PHYSICAL STREAMS</div><div class="astat-val c-kal">${fmt(dq.observations)} Obs</div></div>
       </div>
       <div class="audit-flaws">
         <strong>Legacy Scraping Issue:</strong>
@@ -1174,7 +1176,7 @@ function renderAuditCards() {
       </div>
       <div class="audit-fixes">
         <strong>V4 Sanitization & Metallurgical Netbacks:</strong>
-        Filtered strictly to 413 daily market analysis dispatches across 6 streams (1,769 clean observations). Added hybrid export parity with fixed freight ($17.51/mtu) and stoichiometric conversion netbacks.
+        Filtered strictly to ${fmt(dq.source_reports)} daily market analysis dispatches across 6 streams (${fmt(dq.observations)} clean observations). Added hybrid export parity with fixed freight ($17.51/mtu) and stoichiometric conversion netbacks.
       </div>
     </div>
   `;
@@ -1414,8 +1416,8 @@ function renderQuarterlyTimeline() {
     },
     {
       quarter: 'Q4 2026: Institutional Futures & Supply Re-Wiring',
-      dates: 'Oct 2026 (Current)',
-      price: 'Rotterdam Spot: $2,700 /mtu | Final ROW Assumed: $1,766 /mtu',
+      dates: 'Oct 2026',
+      price: 'Rotterdam Spot: $2,700 /mtu | Final ROW Assumed: $1,766 /mtu (late Oct)',
       future: true,
       points: [
         '<b>CME Futures Announcement (Oct 20, 2026):</b> CME Group officially announced plans for the first-ever cash-settled Tungsten APT Futures contract, indexed to Fastmarkets Rotterdam/Baltimore.',
@@ -1473,7 +1475,7 @@ function renderProducerTracker() {
     },
     {
       company: 'Fireweed Metals',
-      ticker: 'FWZ.V (TSXV) / FWEDF',
+      ticker: 'FWZ.TO (TSX) / FWEDF',
       asset: 'Mactung (Yukon / NWT, Canada)',
       jurisdiction: 'Canada (Allied North America)',
       dev: 'Advancing Mactung, the world’s largest high-grade undeveloped tungsten deposit; secured $15.8M US DoD DPA Title III grant and $12.9M from NRCan Critical Minerals Research Fund; baseline environmental studies underway.'
@@ -1909,6 +1911,19 @@ function initUnitToggle() {
   });
 }
 
+/* Shows the date of the newest price print, flagged once a weekly refresh has been missed */
+const STALE_AFTER_DAYS = 10;
+function renderFreshness() {
+  const prints = Object.values((MODELS.data_quality || {}).last_print || {});
+  const asOf = prints.length ? prints.sort().pop() : MODELS.latest.row_composite.date;
+  const age = Math.floor((Date.now() - new Date(asOf)) / 864e5);
+  const el = $('#genStamp');
+  const stale = age > STALE_AFTER_DAYS;
+  el.textContent = `PRICES AS OF ${asOf}` + (stale ? ` · ${age} DAYS OLD` : '');
+  el.classList.toggle('stale', stale);
+  el.title = 'Models generated ' + MODELS.generated_utc;
+}
+
 /* ============================================================
    Boot & Main Entry
    ============================================================ */
@@ -1918,7 +1933,7 @@ async function boot() {
 
     MODELS = modelsData;
 
-    $('#genStamp').textContent = 'GENERATED ' + MODELS.generated_utc;
+    renderFreshness();
     $('#footerGenerated').textContent = 'LAST ENGINE RUN: ' + MODELS.generated_utc;
 
     initTabs();

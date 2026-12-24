@@ -10,11 +10,10 @@ physical tungsten benchmark streams:
   5. powder_cn_rmb_t  — China Tungsten Powder >=99.7% (RMB/t)
   6. few_cn_rmb_t     — China 70% Ferrotungsten (RMB/t)
 """
-import csv
 import json
 import re
 from pathlib import Path
-from prices_db import usdcny
+from prices_db import MANUAL, read_rows, usdcny, write_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_PATH = ROOT / 'data' / 'raw' / 'ctia_posts.jsonl'
@@ -35,11 +34,14 @@ def clean_sentences(txt: str) -> str:
             s,
             flags=re.I,
         )
+        s = re.sub(r',\s*and the psychological price[^,.;]*(?:\d,\d{3}[^,.;]*)*', '', s, flags=re.I)
         sl = s.lower()
         if any(p in sl for p in [
             'on august 15', 'in the first three quarters', 'started at approximately',
             'at the beginning of the year, they', 'threshold of rmb', 'in the first half of 202',
-            'from january to', 'average price', 'auctioned', 'negotiated the sale of'
+            'from january to', 'average price', 'auctioned', 'negotiated the sale of',
+            'psychological', 'thresholds', 'yearly low', 'yearly high',
+            'price expectations', 'expectations that', 'pushed quotes'
         ]):
             continue
         out.append(s)
@@ -255,14 +257,13 @@ def build_observations():
     dedup = {}
     for r in rows:
         dedup[(r['date'], r['stream'])] = r
+    # Hand-entered prints (scripts/add_price.py) win over scraped ones
+    for r in read_rows(MANUAL):
+        dedup[(r['date'], r['stream'])] = r
 
     unique_rows = sorted(dedup.values(), key=lambda x: (x['date'], x['stream']))
 
-    fields = ['date', 'stream', 'low', 'high', 'unit', 'source', 'url', 'note', 'conf']
-    with open(OBS_PATH, 'w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=fields)
-        w.writeheader()
-        w.writerows(unique_rows)
+    write_rows(OBS_PATH, unique_rows)
 
     by_stream = {}
     for r in unique_rows:
