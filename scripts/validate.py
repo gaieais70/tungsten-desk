@@ -88,6 +88,14 @@ def check(max_age):
     if not min(lenses) <= row <= max(lenses):
         errors.append(f'composite {row} is outside its lens range {min(lenses)}-{max(lenses)}')
 
+    # Futures comparison
+    trades = out.get('futures', {}).get('trades', [])
+    if len(trades) != len(read_rows(DATA / 'futures_trades.csv')):
+        errors.append('futures comparison is missing or out of date; run scripts/futures.py')
+    for t in trades:
+        if not 0.4 < t['price'] / out['latest']['reported_rotterdam']['value'] < 2.5:
+            errors.append(f"futures trade {t['trade_date']} at {t['price']} is far from spot (unit or typing error?)")
+
     # News feed
     news = json.load(open(SITE_DATA / 'news.json', encoding='utf-8'))
     dates = [n['date'] for n in news]

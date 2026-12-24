@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 from build_observations import clean_sentences
+from futures import compare, month_average
 from harvest_market import repair_splits
 
 
@@ -40,6 +41,23 @@ class Sentences(unittest.TestCase):
                               'of some suppliers reached 175,000/ton, but it was difficult to complete a transaction.')
         self.assertIn('173,000', out)
         self.assertNotIn('175,000', out)
+
+
+class Futures(unittest.TestCase):
+    def test_month_average_needs_full_coverage(self):
+        line = [['2027-01-01', 100.0], ['2027-03-02', 160.0]]
+        self.assertAlmostEqual(month_average(line, '2027-02'), 144.5)
+        self.assertIsNone(month_average(line, '2027-03'))
+
+    def test_trade_is_judged_on_the_forecast_published_before_it(self):
+        def h(published, forecast):
+            return {'published': published, 'contract': '2027-03', 'forecast': forecast, 'lo': 80, 'hi': 105}
+        trade = {'trade_date': '2026-12-06', 'contract': '2027-03', 'price': '100', 'lots': '2', 'source': '', 'url': ''}
+        obs = [{'date': '2026-12-22', 'stream': 'apt_eu_usd_mtu', 'low': '1', 'high': '1'}]
+        row = compare([trade], [h('2026-10-28', 70), h('2026-11-20', 90), h('2026-12-06', 100)], obs)[0]
+        self.assertEqual((row['at_trade']['forecast'], row['latest']['forecast']), (90, 100))
+        self.assertEqual(row['at_trade']['error_pct'], -10.0)
+        self.assertIsNone(row['month_avg_spot'])
 
 
 if __name__ == '__main__':
